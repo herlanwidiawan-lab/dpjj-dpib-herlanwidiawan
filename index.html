@@ -166,7 +166,7 @@
                             </div>
                             <div>
                                 <h3 class="text-sm font-bold text-slate-900">Modul Materi</h3>
-                                <p class="text-[11px] text-slate-500 mt-0.5">6 Kartu Dasar</p>
+                                <p class="text-[11px] text-slate-500 mt-0.5">6 Kartu Lengkap</p>
                             </div>
                         </button>
 
@@ -198,8 +198,8 @@
                                 <i data-lucide="clipboard-check" class="w-5 h-5"></i>
                             </div>
                             <div>
-                                <h3 class="text-sm font-bold text-slate-900">Kuis 50 Soal</h3>
-                                <p class="text-[11px] text-slate-500 mt-0.5">Kirim WA & Form</p>
+                                <h3 class="text-sm font-bold text-slate-900">Kuis 5 Paket</h3>
+                                <p class="text-[11px] text-slate-500 mt-0.5">100 Soal Acak</p>
                             </div>
                         </button>
                     </div>
@@ -211,11 +211,11 @@
                 </button>
             </section>
 
-            <!-- ========== TAB 2: MODUL MATERI (6 KARTU DASAR) ========== -->
+            <!-- ========== TAB 2: MODUL MATERI (6 KARTU LENGKAP) ========== -->
             <section id="tab-modul" class="hidden space-y-4">
                 <div class="px-1">
-                    <h2 class="text-lg font-extrabold text-slate-900">Modul Materi Dasar</h2>
-                    <p class="text-xs text-slate-500">6 kartu ringkas ramah pemula untuk Kelas XI DPIB.</p>
+                    <h2 class="text-lg font-extrabold text-slate-900">Modul Materi Lengkap</h2>
+                    <p class="text-xs text-slate-500">6 kartu pembelajaran terstruktur yang mencakup seluruh materi kuis & tugas gambar AutoCAD XI DPIB.</p>
                 </div>
 
                 <!-- Daftar Kartu Modul -->
@@ -313,13 +313,13 @@
             <section id="tab-kuis" class="hidden space-y-4">
                 <div class="px-1">
                     <h2 class="text-lg font-extrabold text-slate-900">Kuis Jalan & Jembatan</h2>
-                    <p class="text-xs text-slate-500">Jawab soal acak, nilai otomatis terkirim ke Google Sheet & bisa dikirim ke WA Guru.</p>
+                    <p class="text-xs text-slate-500">Pilih 1 dari 5 paket kuis (20 soal acak per paket). Nilai otomatis terkirim ke Google Sheet &amp; WA Guru.</p>
                 </div>
 
                 <!-- Form Awal Kuis -->
                 <div id="quiz-start-card" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
                     <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
-                        <i data-lucide="clipboard-check" class="w-4 h-4 text-indigo-600"></i> Identitas Peserta Kuis
+                        <i data-lucide="clipboard-check" class="w-4 h-4 text-indigo-600"></i> Identitas &amp; Pilih Paket Kuis
                     </h3>
                     <div class="space-y-2.5">
                         <input id="quiz-nama" type="text" placeholder="Nama Lengkap Siswa" oninput="this.value = this.value.toUpperCase()" class="touch-btn w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none uppercase">
@@ -330,6 +330,13 @@
                             <option value="XI DPIB 3">XI DPIB 3</option>
                             <option value="XI DPIB 4">XI DPIB 4</option>
                         </select>
+                        <select id="quiz-pack" class="touch-btn w-full px-3 py-2.5 text-sm rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-indigo-500 outline-none">
+                            <option value="0">Kuis 1 — Pengenalan &amp; Bagian-Bagian Jalan (20 Soal)</option>
+                            <option value="1">Kuis 2 — Lapisan Perkerasan Jalan (20 Soal)</option>
+                            <option value="2">Kuis 3 — Alinyemen, Kemiringan &amp; Volume (20 Soal)</option>
+                            <option value="3">Kuis 4 — Struktur Jembatan Dasar (20 Soal)</option>
+                            <option value="4">Kuis 5 — Drainase &amp; Standar Gambar Teknik (20 Soal)</option>
+                        </select>
                         <button onclick="startQuiz()" class="touch-btn w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm py-3 rounded-xl flex items-center justify-center gap-2 shadow-sm transition">
                             <i data-lucide="play" class="w-4 h-4"></i> Mulai Kuis Sekarang
                         </button>
@@ -338,10 +345,11 @@
 
                 <!-- Area Pertanyaan Kuis -->
                 <div id="quiz-play-card" class="hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
-                    <div class="flex items-center justify-between text-xs font-bold">
-                        <span id="quiz-counter" class="text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">Soal 1 / 15</span>
-                        <span id="quiz-student-badge" class="text-slate-500 uppercase truncate max-w-[180px]"></span>
+                    <div class="flex items-center justify-between text-xs font-bold gap-2">
+                        <span id="quiz-counter" class="text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full shrink-0">Soal 1 / 20</span>
+                        <span id="quiz-student-badge" class="text-slate-500 uppercase truncate"></span>
                     </div>
+                    <p id="quiz-active-title" class="text-[11px] font-bold text-orange-600 bg-orange-50 border border-orange-200 px-3 py-1 rounded-lg"></p>
                     <h3 id="quiz-question-text" class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed"></h3>
                     <div id="quiz-options-list" class="space-y-2"></div>
                 </div>
@@ -352,6 +360,7 @@
                         <i data-lucide="award" class="w-8 h-8"></i>
                     </div>
                     <div>
+                        <p id="quiz-result-pack" class="text-[11px] font-bold uppercase text-indigo-600 mb-1"></p>
                         <p class="text-xs font-bold uppercase text-slate-500">Nilai Akhir Kuis</p>
                         <h3 id="quiz-final-score" class="text-4xl font-extrabold text-slate-900 mt-1">0</h3>
                         <p id="quiz-final-meta" class="text-xs text-slate-600 mt-1"></p>
@@ -360,11 +369,8 @@
                         <button onclick="sendQuizToWA()" class="touch-btn w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-3 rounded-xl flex items-center justify-center gap-2 shadow-sm transition">
                             <i data-lucide="message-circle" class="w-4 h-4"></i> Kirim Nilai ke WhatsApp Guru
                         </button>
-                        <button onclick="sendQuizToForm()" class="touch-btn w-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm py-3 rounded-xl flex items-center justify-center gap-2 shadow-sm transition">
-                            <i data-lucide="send" class="w-4 h-4"></i> Buka Bukti Google Form Kuis
-                        </button>
                         <button onclick="resetQuiz()" class="touch-btn w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs py-2.5 rounded-xl transition">
-                            Ulangi Kuis
+                            Pilih Paket / Ulangi Kuis
                         </button>
                     </div>
                 </div>
@@ -590,92 +596,138 @@
         const TASK_FORM_RESPONSE = "https://docs.google.com/forms/d/e/1FAIpQLScqb-DQsmYCBOMGwMYX1C8QJHgwfi0Y77TPszH69DngYnSDzg/formResponse";
         const DEFAULT_WA_NUMBER = "6281320224582";
 
-        // ================= DATA 6 MODUL DASAR =================
+        // ================= DATA 6 MODUL LENGKAP (SELARAS DENGAN KUIS) =================
         const MODULES = [
             {
                 id: 0,
                 badge: "Kartu 1",
-                title: "Pengenalan Jalan & Jembatan",
-                desc: "Fungsi, status jalan, median, trotoar, dan bagian utama jembatan.",
+                title: "Pengenalan & Bagian-Bagian Jalan",
+                desc: "Fungsi, status jalan, median, trotoar, bahu jalan, dan jalur lalu lintas.",
                 body: `
-                    <p class="text-xs text-slate-700 leading-relaxed">Jalan raya dan jembatan adalah prasarana transportasi darat untuk menghubungkan dua tempat secara aman dan nyaman. Berdasarkan statusnya di Indonesia, jalan terbagi menjadi <strong>Jalan Nasional, Provinsi, Kabupaten/Kota, dan Desa</strong>.</p>
-                    <ul class="list-disc pl-4 text-xs text-slate-700 space-y-1">
-                        <li><strong>Jalur Lalu Lintas:</strong> Bagian jalan yang dilewati kendaraan.</li>
-                        <li><strong>Median:</strong> Pemisah arus lalu lintas yang berlawanan arah.</li>
-                        <li><strong>Trotoar:</strong> Jalur khusus pejalan kaki di sisi jalan.</li>
-                        <li><strong>Bahu Jalan:</strong> Ruang tepi perkerasan untuk berhenti darurat & penopang samping.</li>
-                    </ul>
+                    <p class="text-xs text-slate-700 leading-relaxed">Jalan raya dan jembatan merupakan prasarana transportasi darat yang dirancang untuk menghubungkan dua tempat secara aman, nyaman, dan ekonomis. Berdasarkan status penyelenggaraannya di Indonesia, jalan terbagi menjadi <strong>Jalan Nasional, Provinsi, Kabupaten/Kota, dan Desa</strong>.</p>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
+                        <p class="text-[11px] font-bold text-slate-900">Bagian-Bagian Utama Penampang Jalan:</p>
+                        <ul class="list-disc pl-4 text-xs text-slate-700 space-y-1.5">
+                            <li><strong>Jalur Lalu Lintas (Carriageway):</strong> Bagian perkerasan jalan yang diperuntukkan khusus bagi pergerakan kendaraan.</li>
+                            <li><strong>Median:</strong> Bangunan atau jalur pemisah yang berfungsi <strong>memisahkan dua arus lalu lintas yang berlawanan arah</strong> agar lebih aman.</li>
+                            <li><strong>Trotoar:</strong> Ruang di sisi kiri dan/atau kanan jalan yang khusus diperuntukkan bagi <strong>pejalan kaki</strong>.</li>
+                            <li><strong>Bahu Jalan:</strong> Ruang tepi di samping perkerasan yang berfungsi sebagai tempat berhenti darurat kendaraan dan penopang samping lapis perkerasan.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-blue-50 border border-blue-200 rounded-xl p-3">
+                        <p class="text-[11px] font-bold text-blue-900 mb-1">💡 Poin Penting Kuis:</p>
+                        <p class="text-[11px] text-blue-800 leading-relaxed">Ingat perbedaannya: <strong>Median</strong> = pemisah arus berlawanan arah, sedangkan <strong>Trotoar</strong> = jalur khusus pejalan kaki.</p>
+                    </div>
                 `
             },
             {
                 id: 1,
                 badge: "Kartu 2",
                 title: "Lapisan Perkerasan Jalan",
-                desc: "Susunan Subgrade, Subbase, Base Course, hingga Surface Course.",
+                desc: "Susunan Subgrade, Subbase Course, Base Course, hingga Surface Course.",
                 body: `
-                    <p class="text-xs text-slate-700 leading-relaxed">Agar jalan tidak cepat rusak atau bergelombang saat dilalui truk berat, perkerasan disusun berlapis dari bawah ke atas:</p>
-                    <ol class="list-decimal pl-4 text-xs text-slate-700 space-y-1">
-                        <li><strong>Subgrade (Tanah Dasar):</strong> Tanah asli yang dipadatkan.</li>
-                        <li><strong>Subbase Course (Lapis Pondasi Bawah):</strong> Pasir/sirtu penyebar beban.</li>
-                        <li><strong>Base Course (Lapis Pondasi Atas):</strong> Batu pecah berkualitas tinggi.</li>
-                        <li><strong>Surface Course (Lapis Permukaan):</strong> Aspal (perkerasan lentur) atau Beton (perkerasan kaku).</li>
+                    <p class="text-xs text-slate-700 leading-relaxed">Agar jalan tidak cepat rusak, retak, atau bergelombang saat dilalui beban lalu lintas berat, struktur perkerasan lentur disusun secara berlapis dari bagian paling bawah hingga permukaan:</p>
+                    <ol class="list-decimal pl-4 text-xs text-slate-700 space-y-2">
+                        <li><strong>Subgrade (Tanah Dasar):</strong> Lapisan paling bawah berupa tanah asli (atau tanah timbunan) yang dipadatkan untuk menjadi dudukan seluruh struktur perkerasan.</li>
+                        <li><strong>Subbase Course (Lapis Pondasi Bawah):</strong> Terletak di atas subgrade, umumnya dari pasir atau sirtu (pasir-batu), berfungsi menyebarkan beban dan mengurangi tebal base course.</li>
+                        <li><strong>Base Course (Lapis Pondasi Atas):</strong> Terletak tepat di bawah lapis permukaan, menggunakan batu pecah berkualitas tinggi untuk menahan beban utama kendaraan.</li>
+                        <li><strong>Surface Course (Lapis Permukaan):</strong> Lapisan teratas yang bersentuhan langsung dengan ban kendaraan (Aspal pada perkerasan lentur, atau Beton pada perkerasan kaku).</li>
                     </ol>
+                    <div class="bg-amber-50 border border-amber-200 rounded-xl p-3">
+                        <p class="text-[11px] font-bold text-amber-900 mb-1">💡 Poin Penting Kuis:</p>
+                        <p class="text-[11px] text-amber-800 leading-relaxed">Hafalkan urutannya dari bawah ke atas: <strong>Subgrade → Subbase Course → Base Course → Surface Course</strong>. Lapisan paling bawah adalah <strong>Subgrade</strong>, dan lapis pondasi atas adalah <strong>Base Course</strong>.</p>
+                    </div>
                 `
             },
             {
                 id: 2,
                 badge: "Kartu 3",
-                title: "Alinyemen & Kemiringan Jalan",
-                desc: "Patok STA, tikungan horizontal, long section, dan superelevasi.",
+                title: "Alinyemen, Kemiringan & Volume",
+                desc: "Patok STA, cross slope 2%–3%, superelevasi, dan rumus Average End Area.",
                 body: `
-                    <ul class="list-disc pl-4 text-xs text-slate-700 space-y-1.5">
-                        <li><strong>Alinyemen Horizontal:</strong> Denah sumbu jalan tampak atas (bagian lurus dan tikungan).</li>
-                        <li><strong>STA (Stationing):</strong> Penomoran jarak pada as jalan (contoh <code>STA 0+100</code> berarti jarak 100 m dari titik awal).</li>
-                        <li><strong>Cross Slope:</strong> Kemiringan melintang jalan (2%–3%) agar air hujan cepat mengalir ke saluran samping.</li>
-                        <li><strong>Superelevasi:</strong> Kemiringan melintang satu arah di tikungan untuk menahan gaya sentrifugal kendaraan.</li>
+                    <p class="text-xs text-slate-700 leading-relaxed">Dalam perencanaan geometrik jalan raya, ada beberapa istilah teknis dan rumus dasar yang wajib dikuasai siswa DPIB:</p>
+                    <ul class="list-disc pl-4 text-xs text-slate-700 space-y-2">
+                        <li><strong>Alinyemen Horizontal:</strong> Denah sumbu (as) jalan tampak atas yang terdiri dari bagian lurus dan tikungan.</li>
+                        <li><strong>STA (Stationing):</strong> Sistem penomoran jarak sepanjang sumbu (as) jalan dari titik awal proyek. Contoh: <code>STA 0+100</code> artinya berjarak <strong>100 meter dari titik awal proyek</strong>.</li>
+                        <li><strong>Cross Slope (Kemiringan Melintang):</strong> Kemiringan ke arah samping pada jalan lurus agar air hujan cepat mengalir ke saluran samping. Standar perkerasan aspal adalah <strong>2% – 3%</strong>.</li>
+                        <li><strong>Superelevasi:</strong> Kemiringan melintang <strong>satu arah pada tikungan jalan</strong> yang berfungsi untuk menahan/melawan gaya sentrifugal kendaraan agar tidak tergelincir keluar tikungan.</li>
                     </ul>
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 space-y-1.5">
+                        <p class="text-[11px] font-bold text-emerald-900">📐 Rumus Volume Galian &amp; Timbunan (Average End Area):</p>
+                        <p class="text-xs font-extrabold text-emerald-800 bg-white border border-emerald-200 rounded-lg py-2 px-3 text-center">V = ((A1 + A2) / 2) × L</p>
+                        <p class="text-[10.5px] text-emerald-800">Keterangan: <strong>A1</strong> = luas penampang awal (m²), <strong>A2</strong> = luas penampang akhir (m²), <strong>L</strong> = jarak antar kedua penampang (m).</p>
+                    </div>
                 `
             },
             {
                 id: 3,
                 badge: "Kartu 4",
                 title: "Struktur Jembatan Dasar",
-                desc: "Bangunan atas (gelagar, lantai, railing) dan bangunan bawah (abutmen, pilar).",
+                desc: "Bangunan atas (gelagar, lantai, railing) dan bangunan bawah (abutmen, pilar, oprit).",
                 body: `
-                    <p class="text-xs text-slate-700 leading-relaxed">Struktur jembatan terdiri atas dua bagian utama:</p>
-                    <ul class="list-disc pl-4 text-xs text-slate-700 space-y-1">
-                        <li><strong>Bangunan Atas:</strong> Lantai kendaraan, gelagar (<em>girder</em>), diafragma, dan sandaran (<em>railing</em>).</li>
-                        <li><strong>Bangunan Bawah:</strong> <strong>Abutmen</strong> (tumpuan di kedua ujung jembatan), <strong>Pilar</strong> (tumpuan di tengah sungai), dan pondasi.</li>
-                        <li><strong>Oprit:</strong> Timbunan tanah penghubung antara jalan raya dengan ujung jembatan.</li>
-                    </ul>
+                    <p class="text-xs text-slate-700 leading-relaxed">Jembatan adalah bangunan pelengkap jalan yang berfungsi melintasi rintangan (sungai, lembah, atau jalan lain). Strukturnya terbagi menjadi dua kelompok besar:</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div class="bg-blue-50 border border-blue-200 rounded-xl p-3">
+                            <p class="text-[11px] font-bold text-blue-900 mb-1">1. Bangunan Atas (Superstructure)</p>
+                            <ul class="list-disc pl-4 text-[11px] text-blue-900/90 space-y-1">
+                                <li><strong>Lantai Kendaraan:</strong> Pelat beton penerima beban roda.</li>
+                                <li><strong>Gelagar (Girder):</strong> Balok utama pemikul lantai jembatan.</li>
+                                <li><strong>Diafragma:</strong> Balok pengaku melintang antar gelagar.</li>
+                                <li><strong>Sandaran (Railing):</strong> Pengaman tepi jembatan.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-orange-50 border border-orange-200 rounded-xl p-3">
+                            <p class="text-[11px] font-bold text-orange-900 mb-1">2. Bangunan Bawah (Substructure)</p>
+                            <ul class="list-disc pl-4 text-[11px] text-orange-900/90 space-y-1">
+                                <li><strong>Abutmen:</strong> Tumpuan di <strong>kedua ujung jembatan</strong> sekaligus penahan tanah oprit.</li>
+                                <li><strong>Pilar:</strong> Tumpuan tambahan di tengah sungai/bentang panjang.</li>
+                                <li><strong>Pondasi:</strong> Penyalur beban ke tanah keras.</li>
+                                <li><strong>Oprit:</strong> <strong>Timbunan tanah penghubung</strong> antara jalan raya dengan ujung lantai jembatan.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                        <p class="text-[11px] font-bold text-slate-900 mb-1">💡 Poin Penting Kuis:</p>
+                        <p class="text-[11px] text-slate-700 leading-relaxed">Yang termasuk bangunan atas adalah <strong>gelagar dan lantai kendaraan</strong>. Tumpuan ujung jembatan = <strong>Abutmen</strong>, sedangkan timbunan penghubung jalan ke jembatan = <strong>Oprit</strong>.</p>
+                    </div>
                 `
             },
             {
                 id: 4,
                 badge: "Kartu 5",
                 title: "Drainase & Bangunan Pelengkap",
-                desc: "Saluran samping, gorong-gorong (box culvert), bak kontrol, dan rambu.",
+                desc: "Saluran samping, gorong-gorong kotak (box culvert), dan bak kontrol.",
                 body: `
-                    <p class="text-xs text-slate-700 leading-relaxed">Air adalah musuh utama konstruksi jalan. Sistem drainase yang baik menjaga umur jalan tetap panjang:</p>
-                    <ul class="list-disc pl-4 text-xs text-slate-700 space-y-1">
-                        <li><strong>Saluran Samping:</strong> Parit terbuka/tertutup di kiri-kanan jalan.</li>
-                        <li><strong>Gorong-gorong / Box Culvert:</strong> Saluran pembuang air yang melintang di bawah badan jalan.</li>
-                        <li><strong>Bak Kontrol:</strong> Ruang inspeksi untuk pembersihan endapan lumpur saluran.</li>
+                    <p class="text-xs text-slate-700 leading-relaxed">Air yang menggenang merupakan musuh utama konstruksi jalan karena dapat melemahkan lapisan tanah dasar (<em>subgrade</em>) dan mempercepat kerusakan aspal. Sistem drainase yang baik wajib digambar pada dokumen perencanaan:</p>
+                    <ul class="list-disc pl-4 text-xs text-slate-700 space-y-2">
+                        <li><strong>Saluran Samping:</strong> Parit terbuka atau tertutup di kiri-kanan badan jalan untuk menampung air limpasan dari <em>cross slope</em>.</li>
+                        <li><strong>Box Culvert (Gorong-gorong Kotak):</strong> Saluran air berbentuk kotak dari <strong>beton bertulang yang melintang di bawah badan jalan</strong>.</li>
+                        <li><strong>Bak Kontrol:</strong> Ruang inspeksi bertutup untuk memudahkan pembersihan endapan lumpur atau sampah di dalam saluran.</li>
+                        <li><strong>Bangunan Pengaman:</strong> Dinding penahan tanah (<em>retaining wall</em>) dan pelindung lereng (talud).</li>
                     </ul>
+                    <div class="bg-sky-50 border border-sky-200 rounded-xl p-3">
+                        <p class="text-[11px] font-bold text-sky-900 mb-1">💡 Poin Penting Kuis:</p>
+                        <p class="text-[11px] text-sky-800 leading-relaxed">Gorong-gorong kotak dari beton bertulang yang melintang di bawah badan jalan disebut <strong>Box Culvert</strong>.</p>
+                    </div>
                 `
             },
             {
                 id: 5,
                 badge: "Kartu 6",
-                title: "Standar Gambar Teknik AutoCAD",
-                desc: "Layer, ketebalan garis, skala A3, arsiran (hatch), dan kop/etiket.",
+                title: "Standar Gambar Teknik & Skala",
+                desc: "Konversi skala 1:100, tipe garis AutoCAD, arsiran (hatch), dan etiket gambar.",
                 body: `
-                    <ul class="list-disc pl-4 text-xs text-slate-700 space-y-1.5">
-                        <li><strong>Garis Sumbu (As):</strong> Tipe garis strip-titik (<code>—·—</code>), tipis.</li>
-                        <li><strong>Garis Potongan / Tepi:</strong> Tegas dan lebih tebal dari garis ukuran.</li>
-                        <li><strong>Arsiran (Hatch):</strong> Menunjukkan material (beton bertulang, pasir, tanah asli, aspal).</li>
-                        <li><strong>Etiket (Kop Gambar):</strong> Wajib memuat Nama Sekolah, Judul Gambar, Skala, Nama Siswa, Kelas, Tanggal, dan Nomor Lembar.</li>
+                    <p class="text-xs text-slate-700 leading-relaxed">Seluruh tugas gambar AutoCAD XI DPIB harus mengikuti standar gambar teknik agar mudah dibaca dan presisi saat dicetak pada kertas A3:</p>
+                    <ul class="list-disc pl-4 text-xs text-slate-700 space-y-2">
+                        <li><strong>Tipe Garis Sumbu (As):</strong> Menggunakan <strong>garis strip-titik (Center)</strong> dengan ketebalan tipis.</li>
+                        <li><strong>Garis Potongan / Tepi Benda:</strong> Menggunakan garis tegas menerus yang lebih tebal daripada garis dimensi/ukuran.</li>
+                        <li><strong>Arsiran (Hatch):</strong> Menunjukkan jenis material seperti beton bertulang, pasir, tanah asli, atau lapis aspal.</li>
+                        <li><strong>Rumus Skala Gambar:</strong> <code>Ukuran di Kertas = Ukuran Sebenarnya ÷ Angka Skala</code>.<br>Contoh: Panjang sebenarnya <strong>10 m</strong> (1.000 cm) dengan skala <strong>1:100</strong> → <code>1.000 cm ÷ 100 = 10 cm</code> di kertas.</li>
                     </ul>
+                    <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-3 space-y-1">
+                        <p class="text-[11px] font-bold text-indigo-900">📋 Informasi Wajib pada Kop / Etiket Gambar:</p>
+                        <p class="text-[11px] text-indigo-800 leading-relaxed">Wajib memuat: <strong>Nama Sekolah, Judul Gambar, Skala, Nama &amp; Kelas Siswa, Tanggal, dan Nomor Lembar</strong>.<br><em>(Catatan: Harga satuan material TIDAK dicantumkan pada kop/etiket gambar teknik.)</em></p>
+                    </div>
                 `
             }
         ];
@@ -699,26 +751,142 @@
         let lastAIResult = null;
         let teacherUnlocked = false;
         let teacherPin = localStorage.getItem("edujj_teacher_pin") || "1234";
-        // Bank Soal Kuis Ringkas (Siap Dipakai)
-        const QUIZ_BANK = [
-            { q: "Lapisan perkerasan jalan yang terletak paling bawah dan berupa tanah asli yang dipadatkan disebut...", a: "Subgrade", opts: ["Subgrade", "Subbase Course", "Base Course", "Surface Course", "Prime Coat"] },
-            { q: "Kemiringan melintang jalan (cross slope) standar pada perkerasan aspal agar air hujan mengalir ke samping adalah...", a: "2% - 3%", opts: ["2% - 3%", "10% - 12%", "0%", "15% - 20%", "8% - 10%"] },
-            { q: "Bagian jembatan yang berfungsi sebagai tumpuan di kedua ujung jembatan sekaligus penahan tanah oprit adalah...", a: "Abutmen", opts: ["Abutmen", "Gelagar", "Railing", "Diafragma", "Pilar"] },
-            { q: "Penomoran jarak sepanjang sumbu (as) jalan seperti STA 0+100 memiliki arti...", a: "Jarak 100 meter dari titik awal proyek", opts: ["Jarak 100 meter dari titik awal proyek", "Lebar jalan 100 meter", "Elevasi 100 meter", "Tebal aspal 100 mm", "Panjang jembatan 100 meter"] },
-            { q: "Kemiringan melintang satu arah pada tikungan jalan untuk melawan gaya sentrifugal disebut...", a: "Superelevasi", opts: ["Superelevasi", "Cross Slope", "Long Section", "Subgrade", "Oprit"] },
-            { q: "Gorong-gorong kotak dari beton bertulang yang melintang di bawah badan jalan disebut...", a: "Box Culvert", opts: ["Box Culvert", "Median", "Trotoar", "Abutmen", "Girder"] },
-            { q: "Bagian jalan yang berfungsi memisahkan dua arus lalu lintas yang berlawanan arah disebut...", a: "Median", opts: ["Median", "Bahu Jalan", "Trotoar", "Saluran Samping", "Oprit"] },
-            { q: "Timbunan tanah penghubung antara permukaan jalan raya dengan lantai ujung jembatan disebut...", a: "Oprit", opts: ["Oprit", "Pilar", "Abutmen", "Diafragma", "Bak Kontrol"] },
-            { q: "Dalam gambar teknik AutoCAD, tipe garis untuk menunjukkan sumbu (as) jalan adalah...", a: "Garis strip-titik (Center)", opts: ["Garis strip-titik (Center)", "Garis tebal menerus", "Garis zig-zag", "Garis titik-titik rapat", "Garis putus-putus tebal"] },
-            { q: "Rumus perhitungan volume galian/timbunan antar dua penampang (Average End Area) adalah...", a: "((A1 + A2) / 2) × L", opts: ["((A1 + A2) / 2) × L", "A1 × A2 × L", "(A1 - A2) × L", "(A1 + A2) × L", "(A1 × L) / 2"] },
-            { q: "Berikut ini yang termasuk bangunan atas jembatan adalah...", a: "Gelagar dan lantai kendaraan", opts: ["Gelagar dan lantai kendaraan", "Abutmen dan pondasi", "Pilar dan sumuran", "Oprit dan talud", "Pondasi tiang pancang"] },
-            { q: "Lapisan pondasi atas pada struktur perkerasan lentur jalan raya disebut...", a: "Base Course", opts: ["Base Course", "Subgrade", "Subbase Course", "Surface Course", "Tack Coat"] },
-            { q: "Jika ukuran sebenarnya 10 meter digambar dengan skala 1:100, maka panjang garis pada kertas adalah...", a: "10 cm", opts: ["10 cm", "1 cm", "100 cm", "5 cm", "20 cm"] },
-            { q: "Ruang di kiri/kanan jalan yang khusus diperuntukkan bagi pejalan kaki disebut...", a: "Trotoar", opts: ["Trotoar", "Median", "Bahu Jalan", "Lajur", "Box Culvert"] },
-            { q: "Standar informasi wajib pada kop/etiket gambar teknik meliputi hal berikut, kecuali...", a: "Harga satuan material", opts: ["Harga satuan material", "Judul Gambar", "Skala", "Nama & Kelas Siswa", "Nama Sekolah"] }
+        // Bank Soal Kuis: 5 Paket × 20 Soal = 100 Soal Unik Sesuai Modul
+        const QUIZ_PACKS = [
+            {
+                id: 0,
+                title: "Kuis 1 — Pengenalan & Bagian-Bagian Jalan",
+                questions: [
+                    { q: "Bagian jalan yang berfungsi memisahkan dua arus lalu lintas yang berlawanan arah disebut...", a: "Median", opts: ["Median", "Bahu Jalan", "Trotoar", "Saluran Samping", "Oprit"] },
+                    { q: "Ruang di kiri/kanan jalan yang khusus diperuntukkan bagi pejalan kaki disebut...", a: "Trotoar", opts: ["Trotoar", "Median", "Bahu Jalan", "Lajur", "Box Culvert"] },
+                    { q: "Ruang tepi di samping perkerasan yang berfungsi sebagai tempat berhenti darurat kendaraan disebut...", a: "Bahu Jalan", opts: ["Bahu Jalan", "Median", "Trotoar", "Jalur Lalu Lintas", "Saluran Samping"] },
+                    { q: "Bagian perkerasan jalan yang diperuntukkan khusus bagi pergerakan kendaraan disebut...", a: "Jalur Lalu Lintas (Carriageway)", opts: ["Jalur Lalu Lintas (Carriageway)", "Trotoar", "Bahu Jalan", "Median", "Talud"] },
+                    { q: "Jalan raya dan jembatan termasuk dalam prasarana transportasi...", a: "Darat", opts: ["Darat", "Laut", "Udara", "Pipa", "Kereta Gantung"] },
+                    { q: "Jalan yang dikelola oleh pemerintah pusat dan menghubungkan antarprovinsi disebut...", a: "Jalan Nasional", opts: ["Jalan Nasional", "Jalan Provinsi", "Jalan Kabupaten", "Jalan Desa", "Jalan Lingkungan"] },
+                    { q: "Jalan yang dikelola oleh pemerintah daerah tingkat I disebut...", a: "Jalan Provinsi", opts: ["Jalan Provinsi", "Jalan Nasional", "Jalan Kota", "Jalan Desa", "Jalan Khusus"] },
+                    { q: "Salah satu fungsi utama bahu jalan selain tempat berhenti darurat adalah...", a: "Penopang samping lapis perkerasan", opts: ["Penopang samping lapis perkerasan", "Tempat parkir permanen", "Jalur cepat kendaraan berat", "Tempat pembuangan sampah", "Pondasi jembatan"] },
+                    { q: "Jalur lalu lintas dibagi menjadi beberapa bagian memanjang untuk satu baris kendaraan yang disebut...", a: "Lajur", opts: ["Lajur", "Median", "Oprit", "Abutmen", "Subgrade"] },
+                    { q: "Status jalan di Indonesia yang menghubungkan ibu kota kabupaten dengan ibu kota kecamatan adalah...", a: "Jalan Kabupaten", opts: ["Jalan Kabupaten", "Jalan Nasional", "Jalan Tol", "Jalan Provinsi", "Jalan Negara"] },
+                    { q: "Lebar jalan yang ditambah bahu jalan dan saluran samping termasuk dalam ruang...", a: "Ruang Manfaat Jalan (Rumaja)", opts: ["Ruang Manfaat Jalan (Rumaja)", "Ruang Pengawasan Jalan", "Ruang Parkir", "Ruang Terbuka Hijau", "Ruang Pejalan Kaki"] },
+                    { q: "Trotoar biasanya dibuat sedikit lebih tinggi daripada permukaan perkerasan jalan dengan tujuan...", a: "Keamanan pejalan kaki dan pembatas air", opts: ["Keamanan pejalan kaki dan pembatas air", "Mempercepat laju mobil", "Tempat parkir motor", "Mengurangi lebar jalan", "Memperindah aspal"] },
+                    { q: "Batas tepi antara perkerasan jalan dengan trotoar yang terbuat dari beton cetak disebut...", a: "Kerb / Kanstin", opts: ["Kerb / Kanstin", "Abutmen", "Gelagar", "Diafragma", "Box Culvert"] },
+                    { q: "Jalan bebas hambatan yang penggunaannya diwajibkan membayar biaya disebut...", a: "Jalan Tol", opts: ["Jalan Tol", "Jalan Arteri", "Jalan Kolektor", "Jalan Lokal", "Jalan Desa"] },
+                    { q: "Jalan yang melayani angkutan utama dengan ciri perjalanan jarak jauh dan kecepatan rata-rata tinggi adalah...", a: "Jalan Arteri", opts: ["Jalan Arteri", "Jalan Lingkungan", "Jalan Setapak", "Jalan Desa", "Jalan Kompleks"] },
+                    { q: "Jalan yang melayani angkutan pengumpul atau pembagi dengan kecepatan sedang disebut...", a: "Jalan Kolektor", opts: ["Jalan Kolektor", "Jalan Tol", "Jalan Arteri Primer", "Jalan Setapak", "Jalan Khusus"] },
+                    { q: "Jalan yang melayani angkutan setempat dengan jarak dekat dan kecepatan rendah disebut...", a: "Jalan Lokal", opts: ["Jalan Lokal", "Jalan Arteri", "Jalan Tol", "Jalan Nasional", "Jalan Bebas Hambatan"] },
+                    { q: "Tujuan utama perencanaan geometrik jalan adalah menghasilkan jalan yang...", a: "Aman, nyaman, dan ekonomis", opts: ["Aman, nyaman, dan ekonomis", "Mahal dan lebar sekali", "Selalu lurus tanpa tikungan", "Tanpa saluran drainase", "Hanya untuk truk"] },
+                    { q: "Marka jalan yang berfungsi sebagai pemisah arah lalu lintas biasanya dicat dengan warna...", a: "Putih atau Kuning", opts: ["Putih atau Kuning", "Merah Muda", "Hijau Tua", "Biru Langit", "Cokelat"] },
+                    { q: "Ruang yang meliputi jalur lalu lintas, bahu jalan, median, dan trotoar merupakan komponen dari...", a: "Penampang Melintang Jalan", opts: ["Penampang Melintang Jalan", "Alinyemen Vertikal", "Struktur Jembatan", "Etiket Gambar", "Detail Pondasi"] }
+                ]
+            },
+            {
+                id: 1,
+                title: "Kuis 2 — Lapisan Perkerasan Jalan",
+                questions: [
+                    { q: "Lapisan perkerasan jalan yang terletak paling bawah dan berupa tanah asli yang dipadatkan disebut...", a: "Subgrade", opts: ["Subgrade", "Subbase Course", "Base Course", "Surface Course", "Prime Coat"] },
+                    { q: "Lapisan pondasi atas pada struktur perkerasan lentur jalan raya disebut...", a: "Base Course", opts: ["Base Course", "Subgrade", "Subbase Course", "Surface Course", "Tack Coat"] },
+                    { q: "Lapisan teratas yang bersentuhan langsung dengan ban kendaraan disebut...", a: "Surface Course", opts: ["Surface Course", "Base Course", "Subbase Course", "Subgrade", "Tanah Asli"] },
+                    { q: "Lapisan yang terletak tepat di atas tanah dasar (subgrade) dan di bawah base course adalah...", a: "Subbase Course", opts: ["Subbase Course", "Surface Course", "Wearing Course", "Tack Coat", "Binder Course"] },
+                    { q: "Urutan lapisan perkerasan lentur dari yang paling BAWAH ke paling ATAS yang benar adalah...", a: "Subgrade → Subbase → Base → Surface", opts: ["Subgrade → Subbase → Base → Surface", "Surface → Base → Subbase → Subgrade", "Subbase → Subgrade → Base → Surface", "Base → Subgrade → Subbase → Surface", "Subgrade → Base → Subbase → Surface"] },
+                    { q: "Material utama yang digunakan pada lapisan Surface Course perkerasan lentur adalah...", a: "Aspal", opts: ["Aspal", "Tanah liat", "Pasir pantai", "Batu kali bulat", "Kayu ulin"] },
+                    { q: "Perkerasan jalan yang menggunakan pelat beton semen sebagai lapisan utamanya disebut...", a: "Perkerasan Kaku (Rigid Pavement)", opts: ["Perkerasan Kaku (Rigid Pavement)", "Perkerasan Lentur (Flexible Pavement)", "Perkerasan Tanah", "Perkerasan Kerikil", "Perkerasan Sirtu"] },
+                    { q: "Salah satu fungsi utama Subbase Course adalah...", a: "Menyebarkan beban ke subgrade dan menghemat tebal base course", opts: ["Menyebarkan beban ke subgrade dan menghemat tebal base course", "Menahan gesekan langsung roda mobil", "Menjadi jalur pejalan kaki", "Memisahkan arus lalu lintas", "Menahan gaya sentrifugal"] },
+                    { q: "Material yang umumnya dipakai untuk lapisan Base Course adalah...", a: "Batu pecah berkualitas tinggi (Agregat A)", opts: ["Batu pecah berkualitas tinggi (Agregat A)", "Tanah humus", "Lumpur sungai", "Pasir halus tanpa batu", "Aspal cair murni"] },
+                    { q: "Lapis resap pengikat antara lapisan Base Course dan aspal disebut...", a: "Prime Coat", opts: ["Prime Coat", "Subgrade", "Subbase", "Oprit", "Abutmen"] },
+                    { q: "Lapis perekat antara dua lapisan aspal agar menyatu dengan baik disebut...", a: "Tack Coat", opts: ["Tack Coat", "Prime Coat", "Subgrade", "Sirtu", "Kanstin"] },
+                    { q: "Jika tanah dasar (subgrade) terlalu lunak, tindakan pertama sebelum dipasang subbase adalah...", a: "Pemadatan atau perbaikan tanah dasar", opts: ["Pemadatan atau perbaikan tanah dasar", "Langsung dicor aspal tipis", "Dibiarkan tergenang air", "Ditutup rumput", "Dicat warna putih"] },
+                    { q: "Istilah lain untuk lapisan Sirtu yang sering dipakai pada Subbase Course adalah...", a: "Pasir dan Batu", opts: ["Pasir dan Batu", "Semen dan Air", "Aspal dan Kapur", "Besi dan Beton", "Tanah dan Gambut"] },
+                    { q: "Salah satu penyebab utama perkerasan aspal cepat berlubang adalah...", a: "Genangan air yang melemahkan subgrade", opts: ["Genangan air yang melemahkan subgrade", "Adanya trotoar di pinggir jalan", "Pemasangan marka jalan", "Kemiringan cross slope 2%", "Pemasangan lampu jalan"] },
+                    { q: "Lapisan perkerasan yang menerima beban roda secara paling langsung dan harus kedap air adalah...", a: "Surface Course", opts: ["Surface Course", "Subgrade", "Subbase Course", "Pondasi Dalam", "Talud"] },
+                    { q: "Perkerasan lentur (Flexible Pavement) banyak digunakan di jalan raya karena...", a: "Nyaman dilalui dan mudah diperbaiki", opts: ["Nyaman dilalui dan mudah diperbaiki", "Tidak memerlukan lapisan pondasi", "Tahan banjir selamanya tanpa drainase", "Tidak perlu pemadatan", "Terbuat dari besi baja"] },
+                    { q: "Lapisan perkerasan jalan berfungsi menyalurkan beban kendaraan dari atas ke bawah agar...", a: "Tegangan yang diterima subgrade tidak melebihi daya dukungnya", opts: ["Tegangan yang diterima subgrade tidak melebihi daya dukungnya", "Aspal menjadi sangat tipis", "Air hujan masuk ke tanah dasar", "Jalan menjadi lebih sempit", "Biaya pengecatan lebih murah"] },
+                    { q: "Alat berat yang digunakan untuk memadatkan lapisan tanah dasar dan agregat jalan adalah...", a: "Roller / Vibro Roller", opts: ["Roller / Vibro Roller", "Excavator mini", "Tower Crane", "Concrete Mixer", "Gerobak Sorong"] },
+                    { q: "Dalam gambar potongan melintang jalan, perbedaan lapisan perkerasan diperjelas menggunakan...", a: "Arsiran (Hatch) dan notasi label", opts: ["Arsiran (Hatch) dan notasi label", "Garis putus-putus merah saja", "Tanda panah utara", "Logo sekolah", "Nomor telepon guru"] },
+                    { q: "Jenis perkerasan yang lebih kaku dan tahan terhadap beban truk sangat berat di jalan tol adalah...", a: "Perkerasan Kaku (Beton Semen)", opts: ["Perkerasan Kaku (Beton Semen)", "Perkerasan Tanah", "Perkerasan Kerikil", "Perkerasan Pasir", "Perkerasan Sirtu"] }
+                ]
+            },
+            {
+                id: 2,
+                title: "Kuis 3 — Alinyemen, Kemiringan & Volume",
+                questions: [
+                    { q: "Kemiringan melintang jalan (cross slope) standar pada perkerasan aspal agar air hujan mengalir ke samping adalah...", a: "2% - 3%", opts: ["2% - 3%", "10% - 12%", "0%", "15% - 20%", "8% - 10%"] },
+                    { q: "Penomoran jarak sepanjang sumbu (as) jalan seperti STA 0+100 memiliki arti...", a: "Jarak 100 meter dari titik awal proyek", opts: ["Jarak 100 meter dari titik awal proyek", "Lebar jalan 100 meter", "Elevasi 100 meter", "Tebal aspal 100 mm", "Panjang jembatan 100 meter"] },
+                    { q: "Kemiringan melintang satu arah pada tikungan jalan untuk melawan gaya sentrifugal disebut...", a: "Superelevasi", opts: ["Superelevasi", "Cross Slope", "Long Section", "Subgrade", "Oprit"] },
+                    { q: "Rumus perhitungan volume galian/timbunan antar dua penampang (Average End Area) adalah...", a: "((A1 + A2) / 2) × L", opts: ["((A1 + A2) / 2) × L", "A1 × A2 × L", "(A1 - A2) × L", "(A1 + A2) × L", "(A1 × L) / 2"] },
+                    { q: "Denah sumbu (as) jalan tampak atas yang terdiri dari bagian lurus dan tikungan disebut...", a: "Alinyemen Horizontal", opts: ["Alinyemen Horizontal", "Alinyemen Vertikal", "Potongan Melintang", "Detail Drainase", "Tampak Jembatan"] },
+                    { q: "Profil memanjang jalan yang menunjukkan naik-turunnya elevasi (tanjakan dan turunan) disebut...", a: "Alinyemen Vertikal", opts: ["Alinyemen Vertikal", "Alinyemen Horizontal", "Cross Slope", "Superelevasi", "Kop Gambar"] },
+                    { q: "Arti dari penulisan patok STA 1+250 pada gambar rencana jalan adalah...", a: "1.250 meter dari titik awal proyek", opts: ["1.250 meter dari titik awal proyek", "125 meter dari titik awal proyek", "12.500 meter dari titik awal proyek", "Lebar jalan 12,5 meter", "Elevasi 250 meter"] },
+                    { q: "Jika lebar setengah jalan 4 meter dan cross slope 2%, maka beda tinggi tepi ke as jalan adalah...", a: "0,08 m (8 cm)", opts: ["0,08 m (8 cm)", "0,80 m (80 cm)", "0,02 m (2 cm)", "0,40 m (40 cm)", "0,16 m (16 cm)"] },
+                    { q: "Jika luas penampang A1 = 10 m², A2 = 20 m², dan jarak L = 50 m, maka volume tanahnya adalah...", a: "750 m³", opts: ["750 m³", "500 m³", "1.000 m³", "1.500 m³", "250 m³"] },
+                    { q: "Gaya yang cenderung mendorong kendaraan keluar ke arah luar tikungan saat melaju cepat disebut...", a: "Gaya Sentrifugal", opts: ["Gaya Sentrifugal", "Gaya Gravitasi", "Gaya Gesek Statis", "Gaya Tekan Air", "Gaya Apung"] },
+                    { q: "Tujuan utama dibuatnya cross slope pada jalan lurus adalah...", a: "Mengalirkan air hujan ke saluran samping", opts: ["Mengalirkan air hujan ke saluran samping", "Membuat mobil lebih cepat", "Menambah volume aspal", "Menahan gaya sentrifugal", "Mengurangi biaya galian"] },
+                    { q: "Pada rumus Average End Area, simbol 'L' menyatakan...", a: "Jarak antara kedua penampang melintang", opts: ["Jarak antara kedua penampang melintang", "Lebar bahu jalan", "Luas permukaan aspal", "Tinggi timbunan tanah", "Kemiringan lereng"] },
+                    { q: "Singkatan dari STA pada perencanaan jalan raya adalah...", a: "Stationing", opts: ["Stationing", "Standar Teknik Aspal", "Status Jalan", "Struktur Tanah", "Saluran Terbuka"] },
+                    { q: "Jika luas penampang A1 = 12 m², A2 = 16 m², dan jarak L = 50 m, maka volumenya adalah...", a: "700 m³", opts: ["700 m³", "1.400 m³", "600 m³", "800 m³", "350 m³"] },
+                    { q: "Pada gambar alinyemen horizontal, huruf 'R' pada tikungan biasanya menyatakan...", a: "Jari-jari tikungan (Radius)", opts: ["Jari-jari tikungan (Radius)", "Lebar saluran", "Tebal aspal", "Tinggi abutmen", "Nomor patok"] },
+                    { q: "Titik awal dimulainya penomoran patok pada trase jalan ditulis sebagai...", a: "STA 0+000", opts: ["STA 0+000", "STA 1+000", "STA 0+100", "STA 0+050", "STA 10+000"] },
+                    { q: "Jika elevasi rencana jalan berada di atas muka tanah asli, maka pekerjaan tanah yang dilakukan adalah...", a: "Timbunan (Fill)", opts: ["Timbunan (Fill)", "Galian (Cut)", "Pengerukan sungai", "Pengeboran", "Pembersihan semak"] },
+                    { q: "Jika elevasi rencana jalan berada di bawah muka tanah asli, maka pekerjaan tanah yang dilakukan adalah...", a: "Galian (Cut)", opts: ["Galian (Cut)", "Timbunan (Fill)", "Pengurugan", "Pengaspalan", "Pemadatan oprit"] },
+                    { q: "Satuan yang digunakan untuk menyatakan volume galian atau timbunan tanah adalah...", a: "Meter kubik (m³)", opts: ["Meter kubik (m³)", "Meter persegi (m²)", "Meter lari (m')", "Kilogram (kg)", "Persen (%)"] },
+                    { q: "Patok STA pada denah alinyemen horizontal jalan umumnya ditempatkan setiap interval...", a: "50 m atau 100 m", opts: ["50 m atau 100 m", "1 m atau 2 m", "500 m saja", "10 km", "25 cm"] }
+                ]
+            },
+            {
+                id: 3,
+                title: "Kuis 4 — Struktur Jembatan Dasar",
+                questions: [
+                    { q: "Bagian jembatan yang berfungsi sebagai tumpuan di kedua ujung jembatan sekaligus penahan tanah oprit adalah...", a: "Abutmen", opts: ["Abutmen", "Gelagar", "Railing", "Diafragma", "Pilar"] },
+                    { q: "Timbunan tanah penghubung antara permukaan jalan raya dengan lantai ujung jembatan disebut...", a: "Oprit", opts: ["Oprit", "Pilar", "Abutmen", "Diafragma", "Bak Kontrol"] },
+                    { q: "Berikut ini yang termasuk bangunan atas jembatan adalah...", a: "Gelagar dan lantai kendaraan", opts: ["Gelagar dan lantai kendaraan", "Abutmen dan pondasi", "Pilar dan sumuran", "Oprit dan talud", "Pondasi tiang pancang"] },
+                    { q: "Tumpuan tambahan yang diletakkan di tengah sungai atau bentang jembatan yang panjang disebut...", a: "Pilar", opts: ["Pilar", "Abutmen", "Railing", "Gelagar", "Pelat Injak"] },
+                    { q: "Balok utama pada bangunan atas jembatan yang memikul beban pelat lantai kendaraan disebut...", a: "Gelagar (Girder)", opts: ["Gelagar (Girder)", "Diafragma", "Railing", "Abutmen", "Oprit"] },
+                    { q: "Balok pengaku melintang yang menghubungkan antar gelagar agar struktur lebih kaku disebut...", a: "Diafragma", opts: ["Diafragma", "Abutmen", "Pilar", "Trotoar", "Pondasi"] },
+                    { q: "Komponen pengaman di sisi tepi lantai jembatan agar kendaraan atau pejalan kaki tidak jatuh disebut...", a: "Sandaran (Railing)", opts: ["Sandaran (Railing)", "Oprit", "Abutmen", "Elastomer", "Diafragma"] },
+                    { q: "Pelat beton yang berfungsi langsung menerima beban roda kendaraan di atas jembatan adalah...", a: "Lantai Kendaraan", opts: ["Lantai Kendaraan", "Abutmen", "Pilar", "Pondasi Telapak", "Dinding Sayap"] },
+                    { q: "Bagian struktur jembatan yang berfungsi menyalurkan seluruh beban dari abutmen/pilar ke tanah keras adalah...", a: "Pondasi", opts: ["Pondasi", "Railing", "Lantai Kendaraan", "Trotoar", "Aspal"] },
+                    { q: "Berikut ini yang termasuk kelompok Bangunan Bawah Jembatan (Substructure) adalah...", a: "Abutmen, Pilar, Pondasi, dan Oprit", opts: ["Abutmen, Pilar, Pondasi, dan Oprit", "Lantai, Gelagar, dan Railing", "Diafragma dan Trotoar", "Aspal dan Marka", "Gelagar dan Railing"] },
+                    { q: "Pelat beton pendek yang berada di bawah oprit dekat abutmen untuk mengurangi penurunan tiba-tiba disebut...", a: "Pelat Injak", opts: ["Pelat Injak", "Pelat Lantai", "Diafragma", "Kanstin", "Box Culvert"] },
+                    { q: "Dinding pada sisi samping abutmen yang berfungsi menahan tanah oprit agar tidak longsor disebut...", a: "Dinding Sayap (Wing Wall)", opts: ["Dinding Sayap (Wing Wall)", "Railing", "Diafragma", "Gelagar Induk", "Median"] },
+                    { q: "Bantalan karet di atas abutmen tempat bertumpunya balok gelagar disebut...", a: "Elastomer / Bearing Pad", opts: ["Elastomer / Bearing Pad", "Prime Coat", "Tack Coat", "Subgrade", "Subbase"] },
+                    { q: "Singkatan MAB pada gambar tampak atau potongan jembatan adalah...", a: "Muka Air Banjir", opts: ["Muka Air Banjir", "Muka Air Bersih", "Massa Agregat Base", "Miring As Jalan", "Model Abutmen Beton"] },
+                    { q: "Singkatan MAN pada gambar jembatan adalah...", a: "Muka Air Normal", opts: ["Muka Air Normal", "Muka Air Naik", "Material Agregat Nasional", "Model Aspal Normal", "Miring Arah Netral"] },
+                    { q: "Jarak bersih antara dua tumpuan jembatan (misalnya antar dua abutmen) disebut...", a: "Bentang Jembatan", opts: ["Bentang Jembatan", "Lebar Jalan", "Tinggi Oprit", "Tebal Pelat", "Panjang Railing"] },
+                    { q: "Jembatan balok sederhana bentang pendek umumnya menggunakan struktur pemikul utama berupa...", a: "Gelagar (Girder)", opts: ["Gelagar (Girder)", "Kabel Gantung", "Menara Tinggi", "Pelengkung Batu Bata", "Terowongan"] },
+                    { q: "Salah satu fungsi utama jembatan adalah...", a: "Melintasi rintangan seperti sungai, lembah, atau jalan lain", opts: ["Melintasi rintangan seperti sungai, lembah, atau jalan lain", "Menampung air hujan", "Menggantikan fungsi saluran samping", "Mengurangi lebar badan jalan", "Menahan arus lalu lintas"] },
+                    { q: "Bagian jembatan yang berada tepat di bawah pelat lantai kendaraan dan membentang memanjang adalah...", a: "Gelagar (Girder)", opts: ["Gelagar (Girder)", "Pondasi", "Oprit", "Abutmen", "Bak Kontrol"] },
+                    { q: "Trotoar pada jembatan berfungsi khusus bagi...", a: "Pejalan kaki", opts: ["Pejalan kaki", "Truk bermuatan berat", "Aliran air sungai", "Tumpuan gelagar", "Penahan tanah"] }
+                ]
+            },
+            {
+                id: 4,
+                title: "Kuis 5 — Drainase & Standar Gambar Teknik",
+                questions: [
+                    { q: "Gorong-gorong kotak dari beton bertulang yang melintang di bawah badan jalan disebut...", a: "Box Culvert", opts: ["Box Culvert", "Median", "Trotoar", "Abutmen", "Girder"] },
+                    { q: "Dalam gambar teknik AutoCAD, tipe garis untuk menunjukkan sumbu (as) jalan adalah...", a: "Garis strip-titik (Center)", opts: ["Garis strip-titik (Center)", "Garis tebal menerus", "Garis zig-zag", "Garis titik-titik rapat", "Garis putus-putus tebal"] },
+                    { q: "Jika ukuran sebenarnya 10 meter digambar dengan skala 1:100, maka panjang garis pada kertas adalah...", a: "10 cm", opts: ["10 cm", "1 cm", "100 cm", "5 cm", "20 cm"] },
+                    { q: "Standar informasi wajib pada kop/etiket gambar teknik meliputi hal berikut, kecuali...", a: "Harga satuan material", opts: ["Harga satuan material", "Judul Gambar", "Skala", "Nama & Kelas Siswa", "Nama Sekolah"] },
+                    { q: "Parit terbuka atau tertutup di kiri-kanan badan jalan untuk menampung air hujan disebut...", a: "Saluran Samping", opts: ["Saluran Samping", "Median", "Abutmen", "Gelagar", "Oprit"] },
+                    { q: "Ruang inspeksi bertutup untuk memudahkan pembersihan lumpur di dalam saluran drainase disebut...", a: "Bak Kontrol", opts: ["Bak Kontrol", "Box Culvert", "Subgrade", "Kanstin", "Diafragma"] },
+                    { q: "Rumus yang benar untuk menghitung ukuran di kertas berdasarkan skala adalah...", a: "Ukuran Sebenarnya ÷ Angka Skala", opts: ["Ukuran Sebenarnya ÷ Angka Skala", "Ukuran Sebenarnya × Angka Skala", "Angka Skala ÷ Ukuran Sebenarnya", "Ukuran Sebenarnya + Angka Skala", "Ukuran Sebenarnya - Angka Skala"] },
+                    { q: "Jika panjang jembatan sebenarnya 20 meter digambar pada skala 1:200, maka panjang di kertas adalah...", a: "10 cm", opts: ["10 cm", "20 cm", "2 cm", "5 cm", "1 cm"] },
+                    { q: "Dalam AutoCAD, perintah untuk memberikan arsiran material (beton, pasir, tanah) adalah...", a: "HATCH", opts: ["HATCH", "OFFSET", "MIRROR", "ROTATE", "TRIM"] },
+                    { q: "Fungsi utama penggunaan Layer di AutoCAD adalah...", a: "Mengelompokkan objek dan mengatur ketebalan/warna garis", opts: ["Mengelompokkan objek dan mengatur ketebalan/warna garis", "Menghapus seluruh gambar", "Mengubah ukuran kertas A3", "Menghitung volume tanah", "Membuat tabel Excel"] },
+                    { q: "Garis potongan atau tepi benda pada gambar teknik harus digambar...", a: "Lebih tebal daripada garis dimensi/ukuran", opts: ["Lebih tebal daripada garis dimensi/ukuran", "Lebih tipis dari garis dimensi", "Sama tipis dengan garis arsiran", "Putus-putus merah", "Tidak perlu diberi garis"] },
+                    { q: "Ukuran standar kertas gambar kerja A3 yang digunakan untuk tugas AutoCAD DPIB adalah...", a: "297 × 420 mm", opts: ["297 × 420 mm", "210 × 297 mm", "420 × 594 mm", "148 × 210 mm", "594 × 841 mm"] },
+                    { q: "Bangunan pelengkap yang berfungsi menahan tekanan tanah lereng agar tidak longsor adalah...", a: "Dinding Penahan Tanah (Retaining Wall)", opts: ["Dinding Penahan Tanah (Retaining Wall)", "Box Culvert", "Railing", "Trotoar", "Bak Kontrol"] },
+                    { q: "Simbol penunjuk arah mata angin pada denah alinyemen horizontal biasanya mengarah ke...", a: "Utara (U)", opts: ["Utara (U)", "Selatan (S)", "Timur (T)", "Barat (B)", "Bawah"] },
+                    { q: "Salah satu tujuan utama sistem drainase pada jalan raya adalah...", a: "Mencegah air menggenang yang dapat merusak perkerasan", opts: ["Mencegah air menggenang yang dapat merusak perkerasan", "Memperlebar jalur lalu lintas", "Mengurangi jumlah patok STA", "Menghilangkan kebutuhan aspal", "Menambah beban abutmen"] },
+                    { q: "Perintah AutoCAD untuk mencetak gambar ke format PDF adalah...", a: "PLOT / PRINT", opts: ["PLOT / PRINT", "EXTEND", "COPY", "MOVE", "SCALE"] },
+                    { q: "Skala 1:500 pada gambar denah alinyemen horizontal berarti 1 cm di kertas mewakili...", a: "5 meter di lapangan", opts: ["5 meter di lapangan", "50 meter di lapangan", "500 meter di lapangan", "0,5 meter di lapangan", "50 cm di lapangan"] },
+                    { q: "Lapisan tipis beton tak bertulang di bawah Box Culvert untuk meratakan dudukan disebut...", a: "Lantai Kerja", opts: ["Lantai Kerja", "Surface Course", "Base Course", "Prime Coat", "Railing"] },
+                    { q: "Posisi kop/etiket gambar standar teknik umumnya diletakkan di bagian...", a: "Sudut kanan bawah kertas", opts: ["Sudut kanan bawah kertas", "Tengah-tengah kertas", "Sudut kiri atas kertas", "Luar garis tepi", "Belakang kertas"] },
+                    { q: "Jika lebar box culvert sebenarnya 1,2 m digambar dengan skala 1:20, maka lebar di kertas adalah...", a: "6 cm", opts: ["6 cm", "12 cm", "2,4 cm", "1,2 cm", "20 cm"] }
+                ]
+            }
         ];
 
         let activeQuiz = [];
+        let activeQuizTitle = "";
         let quizIndex = 0;
         let quizScore = 0;
         let quizStudent = { nama: "", kelas: "" };
@@ -804,7 +972,7 @@
             document.getElementById("modul-detail-content").innerHTML = `
                 <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-700">${m.badge}</span>
                 <h3 class="text-lg font-extrabold text-slate-900">${m.title}</h3>
-                <div class="space-y-2">${m.body}</div>
+                <div class="space-y-3">${m.body}</div>
             `;
             document.getElementById("btn-prev-mod").disabled = idx === 0;
             document.getElementById("btn-next-mod").textContent = idx === MODULES.length - 1 ? "Selesai" : "Kartu Berikutnya";
@@ -1124,15 +1292,19 @@ Hitung finalScore secara proporsional berdasarkan bobot rubrik (0-100) dan berik
         function startQuiz() {
             const nama = (document.getElementById("quiz-nama").value || "").trim().toUpperCase();
             const kelas = (document.getElementById("quiz-kelas").value || "").trim().toUpperCase();
+            const packIdx = parseInt(document.getElementById("quiz-pack").value, 10) || 0;
             if (!nama || !kelas) return showToast("Isi Nama dan Kelas terlebih dahulu!", "error");
+            const selectedPack = QUIZ_PACKS[packIdx] || QUIZ_PACKS[0];
             quizStudent = { nama, kelas };
-            activeQuiz = shuffle([...QUIZ_BANK]).map(q => ({ ...q, opts: shuffle([...q.opts]) }));
+            activeQuizTitle = selectedPack.title;
+            activeQuiz = shuffle([...selectedPack.questions]).map(q => ({ ...q, opts: shuffle([...q.opts]) }));
             quizIndex = 0;
             quizScore = 0;
             document.getElementById("quiz-start-card").classList.add("hidden");
             document.getElementById("quiz-result-card").classList.add("hidden");
             document.getElementById("quiz-play-card").classList.remove("hidden");
             document.getElementById("quiz-student-badge").textContent = `${nama} • ${kelas}`;
+            document.getElementById("quiz-active-title").textContent = activeQuizTitle;
             showQuizQuestion();
         }
 
@@ -1156,16 +1328,19 @@ Hitung finalScore secara proporsional berdasarkan bobot rubrik (0-100) dan berik
 
         function finishQuiz() {
             const finalVal = Math.round((quizScore / activeQuiz.length) * 100);
+            const packCode = (activeQuizTitle.split("—")[0] || "KUIS 1").trim().toUpperCase();
             document.getElementById("quiz-play-card").classList.add("hidden");
             document.getElementById("quiz-result-card").classList.remove("hidden");
+            document.getElementById("quiz-result-pack").textContent = activeQuizTitle;
             document.getElementById("quiz-final-score").textContent = finalVal;
             document.getElementById("quiz-final-meta").textContent = `${quizStudent.nama} (${quizStudent.kelas}) — Benar ${quizScore} dari ${activeQuiz.length} soal`;
 
-            // Kirim otomatis hasil kuis ke Google Sheet (Form)
+            // Kirim otomatis hasil kuis + Paket Kuis ke Google Sheet (Form)
             const quizBody = new URLSearchParams({
                 "entry.2135175288": quizStudent.nama,
                 "entry.1567845822": quizStudent.kelas,
-                "entry.1865798893": String(finalVal)
+                "entry.1865798893": String(finalVal),
+                "entry.1589942649": packCode
             });
             fetch(QUIZ_FORM_RESPONSE, { method: "POST", mode: "no-cors", body: quizBody }).catch(() => {});
             showToast("Nilai kuis otomatis dikirim ke Google Sheet!", "success");
@@ -1178,14 +1353,15 @@ Hitung finalScore secara proporsional berdasarkan bobot rubrik (0-100) dan berik
 
         function sendQuizToWA() {
             const finalVal = document.getElementById("quiz-final-score").textContent;
-            const msg = `Halo Pak Herlan, hasil Kuis Jalan & Jembatan:\nNama: ${quizStudent.nama}\nKelas: ${quizStudent.kelas}\nBenar: ${quizScore}/${activeQuiz.length}\nNilai: ${finalVal}`;
+            const msg = `Halo Pak Herlan, hasil ${activeQuizTitle}:\nNama: ${quizStudent.nama}\nKelas: ${quizStudent.kelas}\nBenar: ${quizScore}/${activeQuiz.length}\nNilai: ${finalVal}`;
             window.open(`https://wa.me/${DEFAULT_WA_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
         }
 
         function sendQuizToForm() {
             const finalVal = document.getElementById("quiz-final-score").textContent;
+            const packCode = (activeQuizTitle.split("—")[0] || "KUIS 1").trim().toUpperCase();
             const baseUrl = "https://docs.google.com/forms/d/e/1FAIpQLSeYKVeaSQX9lP7r4W2JPaghMPItIny_NqWhcQ4g0KdQ7K527Q/viewform?usp=pp_url";
-            const prefilledUrl = `${baseUrl}&entry.2135175288=${encodeURIComponent(quizStudent.nama)}&entry.1567845822=${encodeURIComponent(quizStudent.kelas)}&entry.1865798893=${encodeURIComponent(finalVal)}`;
+            const prefilledUrl = `${baseUrl}&entry.2135175288=${encodeURIComponent(quizStudent.nama)}&entry.1567845822=${encodeURIComponent(quizStudent.kelas)}&entry.1865798893=${encodeURIComponent(finalVal)}&entry.1589942649=${encodeURIComponent(packCode)}`;
             window.open(prefilledUrl, "_blank");
         }
 
