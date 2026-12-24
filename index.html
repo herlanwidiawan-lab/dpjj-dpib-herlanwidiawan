@@ -1231,7 +1231,14 @@ Hitung finalScore secara proporsional berdasarkan bobot rubrik (0-100) dan berik
             } catch (err) {
                 console.error("Pemindaian AI gagal:", err);
                 resultObj = null;
-                showToast("Pemindaian otomatis tidak tersedia (API Key AI belum aktif). Nilai tidak diberikan otomatis; silakan unggah file ke Google Form untuk diperiksa Guru.", "error");
+                showToast("Pemindaian otomatis tidak tersedia. Silakan langsung unggah file ke Google Form.", "error");
+
+                // Tetap tampilkan kartu hasil dengan nilai kosong agar tombol Google Form muncul
+                document.getElementById("ai-result-card").classList.remove("hidden");
+                document.getElementById("ai-final-score").textContent = "-";
+                document.getElementById("ai-criteria-list").innerHTML = "";
+                document.getElementById("ai-feedback-text").textContent =
+                    "Pemindaian otomatis belum aktif atau gagal terhubung. Nilai dikosongkan sementara — silakan langsung klik tombol \"Upload File PDF Tugas (Google Form)\" di bawah ini untuk mengumpulkan tugas Anda agar diperiksa manual oleh Guru.";
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = `<i data-lucide="sparkles" class="w-4 h-4 text-orange-400"></i> Kumpulkan & Pindai Nilai`;
@@ -1398,7 +1405,8 @@ Hitung finalScore secara proporsional berdasarkan bobot rubrik (0-100) dan berik
             const kelas = (document.getElementById("ai-kelas").value || "").trim().toUpperCase();
             const tugasRaw = document.getElementById("ai-tugas").value || "";
             const tugasKode = tugasRaw.split(" ")[0] || "TG-01";
-            const nilai = document.getElementById("ai-final-score").textContent || "";
+            const rawNilai = (document.getElementById("ai-final-score").textContent || "").trim();
+            const nilai = (rawNilai === "-" || rawNilai === "") ? "" : rawNilai;
             const baseUrl = "https://docs.google.com/forms/d/e/1FAIpQLScqb-DQsmYCBOMGwMYX1C8QJHgwfi0Y77TPszH69DngYnSDzg/viewform?usp=pp_url";
             const prefilledUrl = `${baseUrl}&entry.2135175288=${encodeURIComponent(nama)}&entry.1567845822=${encodeURIComponent(kelas)}&entry.494087078=${encodeURIComponent(tugasKode)}&entry.1865798893=${encodeURIComponent(nilai)}`;
             window.open(prefilledUrl, "_blank");
