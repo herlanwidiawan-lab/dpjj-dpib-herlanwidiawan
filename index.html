@@ -1172,6 +1172,128 @@
             window.open(`https://wa.me/${DEFAULT_WA_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
         }
 
+        function sendTaskToForm() {
+            window.open(TASK_FORM_URL, "_blank");
+        }
+
+        // ================= KUIS INTERAKTIF (5 PAKET × 20 SOAL) =================
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function startQuiz() {
+            const nama = (document.getElementById("quiz-nama").value || "").trim().toUpperCase();
+            const kelas = (document.getElementById("quiz-kelas").value || "").trim().toUpperCase();
+            const packIdx = parseInt(document.getElementById("quiz-pack").value, 10) || 0;
+
+            if (!nama || !kelas) {
+                showToast("Isi Nama Lengkap dan pilih Kelas terlebih dahulu!", "error");
+                return;
+            }
+
+            const pack = QUIZ_PACKS[packIdx];
+            if (!pack) return;
+
+            quizStudent = { nama, kelas };
+            activeQuizTitle = pack.title;
+            activeQuiz = shuffleArray(pack.questions).map(q => ({
+                ...q,
+                opts: shuffleArray(q.opts)
+            }));
+            quizIndex = 0;
+            quizScore = 0;
+
+            document.getElementById("quiz-start-card").classList.add("hidden");
+            document.getElementById("quiz-result-card").classList.add("hidden");
+            document.getElementById("quiz-play-card").classList.remove("hidden");
+            document.getElementById("quiz-student-badge").textContent = `${nama} • ${kelas}`;
+            document.getElementById("quiz-active-title").textContent = activeQuizTitle;
+
+            renderQuizQuestion();
+            lucide.createIcons();
+        }
+
+        function renderQuizQuestion() {
+            const q = activeQuiz[quizIndex];
+            if (!q) return;
+            document.getElementById("quiz-counter").textContent = `Soal ${quizIndex + 1} / ${activeQuiz.length}`;
+            document.getElementById("quiz-question-text").textContent = q.q;
+            const optsEl = document.getElementById("quiz-options-list");
+            const labels = ["A", "B", "C", "D", "E"];
+            optsEl.innerHTML = q.opts.map((opt, idx) => `
+                <button onclick="answerQuiz(${idx})" class="touch-btn w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50 text-xs sm:text-sm font-medium text-slate-800 flex items-center gap-2.5 transition">
+                    <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-700 font-bold text-[11px] flex items-center justify-center shrink-0">${labels[idx] || (idx + 1)}</span>
+                    <span>${opt}</span>
+                </button>
+            `).join("");
+        }
+
+        function answerQuiz(optIdx) {
+            const q = activeQuiz[quizIndex];
+            if (q && q.opts[optIdx] === q.a) {
+                quizScore += 5; // 20 soal × 5 = 100
+            }
+            quizIndex++;
+            if (quizIndex < activeQuiz.length) {
+                renderQuizQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            document.getElementById("quiz-play-card").classList.add("hidden");
+            document.getElementById("quiz-result-card").classList.remove("hidden");
+
+            const packIdx = parseInt(document.getElementById("quiz-pack").value, 10) || 0;
+            const packCode = `KUIS ${packIdx + 1}`;
+
+            document.getElementById("quiz-result-pack").textContent = `${packCode} — ${activeQuizTitle}`;
+            document.getElementById("quiz-final-score").textContent = quizScore;
+            document.getElementById("quiz-final-meta").textContent = `${quizStudent.nama} (${quizStudent.kelas}) • Benar ${quizScore / 5} dari ${activeQuiz.length} soal`;
+
+            // Kirim otomatis ke Google Sheet (Google Form response)
+            sendQuizToForm(quizStudent.nama, quizStudent.kelas, quizScore, packCode);
+            showToast(`Kuis selesai! Nilai ${quizScore} (${packCode}) otomatis dikirim ke Google Sheet.`, "success");
+            lucide.createIcons();
+        }
+
+        function sendQuizToForm(nama, kelas, nilai, packCode) {
+            try {
+                const formData = new FormData();
+                formData.append("entry.2135175288", nama);
+                formData.append("entry.1567845822", kelas);
+                formData.append("entry.1865798893", String(nilai));
+                formData.append("entry.1589942649", packCode);
+
+                fetch(QUIZ_FORM_RESPONSE, {
+                    method: "POST",
+                    mode: "no-cors",
+                    body: formData
+                }).catch(() => {});
+            } catch (e) {
+                console.error("Gagal kirim kuis ke Google Form:", e);
+            }
+        }
+
+        function sendQuizToWA() {
+            const packIdx = parseInt(document.getElementById("quiz-pack").value, 10) || 0;
+            const packCode = `KUIS ${packIdx + 1}`;
+            const msg = `Halo Pak Herlan, saya sudah selesai mengerjakan ${packCode} Jalan & Jembatan:\nNama: ${quizStudent.nama}\nKelas: ${quizStudent.kelas}\nPaket: ${activeQuizTitle}\nNilai: ${quizScore}/100`;
+            window.open(`https://wa.me/${DEFAULT_WA_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+        }
+
+        function resetQuiz() {
+            document.getElementById("quiz-result-card").classList.add("hidden");
+            document.getElementById("quiz-play-card").classList.add("hidden");
+            document.getElementById("quiz-start-card").classList.remove("hidden");
+        }
+
         // ================= INISIALISASI =================
         window.onload = function() {
             renderModuleList();
