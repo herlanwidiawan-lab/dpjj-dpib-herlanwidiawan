@@ -1173,7 +1173,19 @@
         }
 
         function sendTaskToForm() {
-            window.open(TASK_FORM_URL, "_blank");
+            const nama = (document.getElementById("ai-nama").value || "").trim().toUpperCase();
+            const kelas = (document.getElementById("ai-kelas").value || "").trim().toUpperCase();
+            const tugasFull = document.getElementById("ai-tugas").value || "";
+            // Ambil kode tugas saja (misal: "TG-01A" dari "TG-01A — Denah...")
+            const tugasCode = tugasFull.split("—")[0].trim();
+
+            const baseUrl = "https://docs.google.com/forms/d/e/1FAIpQLScqb-DQsmYCBOMGwMYX1C8QJHgwfi0Y77TPszH69DngYnSDzg/viewform?usp=pp_url";
+            const params = new URLSearchParams();
+            if (nama) params.set("entry.2135175288", nama);
+            if (kelas) params.set("entry.1567845822", kelas);
+            if (tugasCode) params.set("entry.494087078", tugasCode);
+
+            window.open(`${baseUrl}&${params.toString()}`, "_blank");
         }
 
         // ================= KUIS INTERAKTIF (5 PAKET × 20 SOAL) =================
