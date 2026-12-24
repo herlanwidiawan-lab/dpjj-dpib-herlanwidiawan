@@ -188,7 +188,7 @@
                             </div>
                             <div>
                                 <h3 class="text-sm font-bold text-slate-900">Tugas</h3>
-                                <p class="text-[11px] text-slate-500 mt-0.5">Upload & Nilai Otomatis</p>
+                                <p class="text-[11px] text-slate-500 mt-0.5">Upload ke Google Form</p>
                             </div>
                         </button>
 
@@ -376,12 +376,12 @@
                 </div>
             </section>
 
-            <!-- ========== TAB 5: TUGAS + AI PENILAI TERPADU ========== -->
+            <!-- ========== TAB 5: TUGAS + PENGUMPULAN KE GOOGLE FORM ========== -->
             <section id="tab-tugas" class="hidden space-y-4">
                 <div class="flex items-start justify-between gap-2 px-1">
                     <div>
                         <h2 class="text-lg font-extrabold text-slate-900">Pengumpulan Tugas</h2>
-                        <p class="text-xs text-slate-500">Unggah PDF AutoCAD / foto, otomatis dipindai & nilai masuk rekap/Sheet.</p>
+                        <p class="text-xs text-slate-500">Unggah PDF AutoCAD / foto ke Google Form untuk dinilai langsung oleh Guru sesuai rubrik.</p>
                     </div>
                     <button onclick="toggleTeacherRubric()" id="btn-teacher-mode" class="text-[10px] font-bold px-2.5 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 shrink-0 transition flex items-center gap-1">
                         <i data-lucide="lock" class="w-3 h-3"></i> Guru
@@ -483,10 +483,10 @@
                     </div>
                 </div>
 
-                <!-- Formulir Terpadu: Kumpul Tugas + Pindai AI Otomatis -->
+                <!-- Formulir Terpadu: Siapkan Pengumpulan Tugas -->
                 <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
                     <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
-                        <i data-lucide="scan-eye" class="w-4 h-4 text-blue-600"></i> Kumpul Tugas & Pindai Nilai AI
+                        <i data-lucide="file-up" class="w-4 h-4 text-blue-600"></i> Formulir Pengumpulan Tugas
                     </h3>
                     <div class="space-y-2.5">
                         <input id="ai-nama" required type="text" placeholder="Nama Lengkap Siswa" oninput="this.value = this.value.toUpperCase()" class="touch-btn w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-orange-500 outline-none uppercase">
@@ -524,41 +524,40 @@
                             <p id="ai-preview-name" class="text-[11px] text-slate-600 font-medium mt-1 truncate"></p>
                         </div>
                         <button id="btn-scan-ai" onclick="submitAndScanWithAI()" class="touch-btn w-full bg-[#0f172a] hover:bg-slate-800 disabled:bg-slate-400 text-white font-bold text-sm py-3 rounded-xl flex items-center justify-center gap-2 shadow-sm transition">
-                            <i data-lucide="sparkles" class="w-4 h-4 text-orange-400"></i> Kumpulkan & Pindai Nilai
+                            <i data-lucide="send" class="w-4 h-4 text-orange-400"></i> Siapkan Pengumpulan Tugas
                         </button>
                     </div>
                 </div>
 
-                <!-- Hasil Penilaian AI Otomatis -->
+                <!-- Kartu Status Siap Dikumpulkan (Penilaian Langsung oleh Guru) -->
                 <div id="ai-result-card" class="hidden bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3.5">
                     <div class="flex items-center justify-between pb-3 border-b border-slate-100">
                         <div>
-                            <p class="text-[10px] font-bold uppercase text-orange-600">Hasil Penilaian AI</p>
-                            <h4 class="text-base font-extrabold text-slate-900">Otomatis Masuk Rekap</h4>
+                            <p class="text-[10px] font-bold uppercase text-emerald-600">Status Berkas</p>
+                            <h4 class="text-base font-extrabold text-slate-900">Siap Dikumpulkan</h4>
                         </div>
-                        <div class="bg-orange-50 border border-orange-200 px-3 py-1.5 rounded-xl text-center">
-                            <span id="ai-final-score" class="text-2xl font-extrabold text-orange-600 leading-none">0</span>
-                            <span class="text-[10px] font-bold text-orange-500 block">/100</span>
+                        <div class="bg-blue-50 border border-blue-200 px-3 py-1.5 rounded-xl text-center">
+                            <span id="ai-final-score" class="text-lg font-extrabold text-blue-700 leading-none">-</span>
+                            <span class="text-[9px] font-bold text-blue-600 block">DINILAI GURU</span>
                         </div>
                     </div>
                     <div id="ai-criteria-list" class="space-y-2"></div>
                     <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
-                        <p class="text-[11px] font-bold text-slate-700 mb-1">Catatan & Saran Masukan:</p>
+                        <p class="text-[11px] font-bold text-slate-700 mb-1">Informasi Pengumpulan:</p>
                         <p id="ai-feedback-text" class="text-xs text-slate-600 leading-relaxed"></p>
                     </div>
-                    <!-- Pemberitahuan Wajib Upload File ke Google Form -->
-                    <div class="bg-amber-50 border border-amber-300 rounded-xl p-3 flex items-start gap-2.5">
-                        <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
-                        <p class="text-[11px] text-amber-900 leading-relaxed">
-                            <span class="font-bold">Langkah Terakhir (Wajib):</span> Nilai AI sudah otomatis terkirim ke Google Sheet. Silakan klik tombol <span class="font-bold">Upload File PDF Tugas (Google Form)</span> di bawah untuk mengirim file PDF/foto Anda sekali lagi agar dapat diperiksa manual oleh Guru.
+                    <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 flex items-start gap-2.5">
+                        <i data-lucide="info" class="w-4 h-4 text-blue-600 shrink-0 mt-0.5"></i>
+                        <p class="text-[11px] text-blue-900 leading-relaxed">
+                            <span class="font-bold">Langkah Terakhir (Wajib):</span> Klik tombol <span class="font-bold">Upload File PDF Tugas (Google Form)</span> di bawah ini untuk mengunggah file asli Anda agar dapat diperiksa dan dinilai secara objektif oleh Guru sesuai rubrik.
                         </p>
                     </div>
                     <div class="space-y-2">
-                        <button onclick="sendTaskToWA()" class="touch-btn w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-3 rounded-xl flex items-center justify-center gap-2 shadow-sm transition">
-                            <i data-lucide="message-circle" class="w-4 h-4"></i> Kirim Nilai ke WhatsApp Guru
-                        </button>
                         <button onclick="sendTaskToForm()" class="touch-btn w-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm py-3 rounded-xl flex items-center justify-center gap-2 shadow-sm transition">
                             <i data-lucide="upload-cloud" class="w-4 h-4"></i> Upload File PDF Tugas (Google Form)
+                        </button>
+                        <button onclick="sendTaskToWA()" class="touch-btn w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-3 rounded-xl flex items-center justify-center gap-2 shadow-sm transition">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i> Konfirmasi ke WhatsApp Guru
                         </button>
                     </div>
                 </div>
@@ -1153,585 +1152,30 @@
             const tugas = document.getElementById("ai-tugas").value;
 
             if (!nama || !kelas) return showToast("Isi Nama dan Kelas terlebih dahulu.", "error");
-            if (!aiBase64) return showToast("Unggah file PDF AutoCAD atau foto tugas dulu.", "error");
+            if (!aiBase64) return showToast("Pilih file PDF AutoCAD atau foto tugas dulu.", "error");
 
-            const btn = document.getElementById("btn-scan-ai");
-            btn.disabled = true;
-            btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> Mengumpulkan & Memindai...`;
-            lucide.createIcons();
-
-            const apiKey = "";
-            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-
-            let resultObj = null;
-            try {
-                const tugasKode = (tugas || "").split(" ")[0] || "TG-01A";
-                const activeRubric = TASK_SPECIFIC_RUBRICS[tugasKode] || rubricItems;
-                const rubricText = activeRubric.map((r, i) => `${i + 1}. ${r.name} (Bobot ${r.weight}%)${r.desc ? "\n   Kriteria Skor: " + r.desc : ""}`).join("\n");
-                const prompt = `Anda adalah guru gambar teknik konstruksi jalan & jembatan (DPIB) yang sangat objektif dan tegas.
-Periksa file tugas gambar berikut untuk:
-- Nama Siswa (input): "${nama}"
-- Kelas (input): "${kelas}"
-- Tugas yang diminta: "${tugas}"
-
-LANGKAH 1 — VALIDASI RELEVANSI (WAJIB):
-Periksa apakah file ini benar-benar berupa gambar teknik AutoCAD / sketsa konstruksi jalan atau jembatan yang sesuai dengan "${tugas}".
-- Jika file BUKAN gambar teknik yang diminta (misalnya foto selfie, foto acak, screenshot chat, meme, dokumen teks biasa, gambar kosong, atau gambar tugas yang salah): berikan skor **0** pada SEMUA kriteria, **finalScore: 0**, dan jelaskan dengan tegas di feedback bahwa file tidak sesuai dengan tugas "${tugas}".
-
-LANGKAH 2 — PENILAIAN RUBRIK (hanya jika file relevan):
-Nilai berdasarkan rubrik berikut:
-${rubricText}
-
-Instruksi KHUSUS untuk kriteria yang mengecek nama/etiket:
-- Periksa apakah nama "${nama}" benar-benar tertera di etiket/kop gambar pada file.
-- Jika TIDAK ada nama siswa tersebut atau berbeda dengan "${nama}", berikan skor RENDAH (0-30) pada kriteria tersebut dan tulis catatan bahwa nama di etiket tidak sesuai/tidak ditemukan.
-
-Hitung finalScore secara proporsional berdasarkan bobot rubrik (0-100) dan berikan feedback singkat dalam bahasa Indonesia.`;
-
-                const res = await fetch(apiUrl, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                        contents: [{
-                            role: "user",
-                            parts: [
-                                { text: prompt },
-                                { inlineData: { mimeType: aiMimeType, data: aiBase64 } }
-                            ]
-                        }],
-                        generationConfig: {
-                            responseMimeType: "application/json",
-                            responseSchema: {
-                                type: "OBJECT",
-                                properties: {
-                                    criteria: {
-                                        type: "ARRAY",
-                                        items: {
-                                            type: "OBJECT",
-                                            properties: {
-                                                name: { type: "STRING" },
-                                                score: { type: "NUMBER" },
-                                                note: { type: "STRING" }
-                                            },
-                                            required: ["name", "score", "note"]
-                                        }
-                                    },
-                                    finalScore: { type: "NUMBER" },
-                                    feedback: { type: "STRING" }
-                                },
-                                required: ["criteria", "finalScore", "feedback"]
-                            }
-                        }
-                    })
-                });
-                const data = await res.json();
-                const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
-                if (!text) throw new Error("Respons AI kosong");
-                resultObj = JSON.parse(text);
-            } catch (err) {
-                console.error("Pemindaian AI gagal:", err);
-                resultObj = null;
-                showToast("File siap dikumpulkan. Silakan unggah ke Google Form untuk penilaian Guru.", "info");
-
-                // Tetap tampilkan kartu hasil dengan status Menunggu Penilaian Guru
-                document.getElementById("ai-result-card").classList.remove("hidden");
-                document.getElementById("ai-final-score").textContent = "-";
-                document.getElementById("ai-criteria-list").innerHTML = "";
-                document.getElementById("ai-feedback-text").textContent =
-                    "File tugas Anda telah siap dikumpulkan. Untuk menjaga objektivitas penilaian sesuai rubrik resmi, nilai akhir akan diberikan langsung oleh Guru setelah memeriksa file asli. Silakan klik tombol \"Upload File PDF Tugas (Google Form)\" di bawah ini.";
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = `<i data-lucide="sparkles" class="w-4 h-4 text-orange-400"></i> Kumpulkan & Pindai Nilai`;
-                lucide.createIcons();
-            }
-
-            if (resultObj) {
-                lastAIResult = resultObj;
-                renderAIResult(resultObj);
-                const now = new Date();
-                rekapRecords.unshift({
-                    waktu: now.toLocaleDateString("id-ID") + " " + now.toTimeString().slice(0, 5),
-                    nama,
-                    kelas,
-                    tugas,
-                    file: aiFileName || "tugas_autocad.pdf",
-                    nilai: Math.round(resultObj.finalScore),
-                    catatan: (resultObj.feedback || "").slice(0, 120)
-                });
-                localStorage.setItem("edujj_rekap", JSON.stringify(rekapRecords));
-                renderRekap();
-
-                // Kirim otomatis data nilai tugas ke Google Sheet (Form)
-                const tugasKode = (tugas || "").split(" ")[0] || "TG-01";
-                const taskBody = new URLSearchParams({
-                    "entry.2135175288": nama,
-                    "entry.1567845822": kelas,
-                    "entry.494087078": tugasKode,
-                    "entry.1865798893": String(Math.round(resultObj.finalScore))
-                });
-                fetch(TASK_FORM_RESPONSE, { method: "POST", mode: "no-cors", body: taskBody }).catch(() => {});
-
-                showToast("Tugas dipindai & nilai otomatis dikirim ke Google Sheet!", "success");
-            }
-        }
-
-        function renderAIResult(res) {
             document.getElementById("ai-result-card").classList.remove("hidden");
-            document.getElementById("ai-final-score").textContent = Math.round(res.finalScore);
-            document.getElementById("ai-feedback-text").textContent = res.feedback;
-            document.getElementById("ai-criteria-list").innerHTML = (res.criteria || []).map(c => `
-                <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 flex items-start justify-between gap-2">
-                    <div>
-                        <p class="text-xs font-bold text-slate-900">${c.name}</p>
-                        <p class="text-[11px] text-slate-600 mt-0.5">${c.note}</p>
-                    </div>
-                    <span class="text-xs font-extrabold text-orange-600 bg-orange-50 px-2 py-0.5 rounded-lg shrink-0">${c.score}</span>
-                </div>
-            `).join("");
+            document.getElementById("ai-final-score").textContent = "-";
+            document.getElementById("ai-criteria-list").innerHTML = "";
+            document.getElementById("ai-feedback-text").textContent =
+                `Halo ${nama} (${kelas}), berkas "${aiFileName || "tugas_autocad.pdf"}" untuk tugas ${tugas} telah siap dikumpulkan. Silakan unggah file tersebut melalui tombol Google Form di bawah ini untuk dinilai langsung oleh Guru sesuai rubrik resmi.`;
+
+            showToast("Berkas siap dikumpulkan! Silakan klik Upload ke Google Form.", "success");
+            lucide.createIcons();
         }
-
-        function renderRekap() {
-            const list = document.getElementById("rekap-list");
-            if (!list) return;
-            if (!rekapRecords.length) {
-                list.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">Belum ada tugas yang dikumpulkan.</p>`;
-                return;
-            }
-            list.innerHTML = rekapRecords.map(r => `
-                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-2">
-                    <div class="min-w-0">
-                        <p class="text-xs font-bold text-slate-900 truncate">${r.nama} (${r.kelas})</p>
-                        <p class="text-[11px] text-slate-500 truncate">${r.tugas} • ${r.waktu}</p>
-                    </div>
-                    <span class="text-sm font-extrabold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-xl shrink-0">${r.nilai}</span>
-                </div>
-            `).join("");
-        }
-
-        function exportToCSV() {
-            if (!rekapRecords.length) return showToast("Belum ada data untuk diexport.", "error");
-            const header = "Waktu,Nama,Kelas,Tugas,File,Nilai\n";
-            const rows = rekapRecords.map(r => `"${r.waktu}","${r.nama}","${r.kelas}","${r.tugas}","${r.file}",${r.nilai}`).join("\n");
-            const blob = new Blob([header + rows], { type: "text/csv;charset=utf-8;" });
-            const a = document.createElement("a");
-            a.href = URL.createObjectURL(blob);
-            a.download = "rekap_tugas_jalan_jembatan.csv";
-            a.click();
-        }
-
-        // ================= KUIS INTERAKTIF =================
-        function shuffle(arr) {
-            return arr.map(v => ({ v, sort: Math.random() })).sort((a, b) => a.sort - b.sort).map(({ v }) => v);
-        }
-
-        function startQuiz() {
-            const nama = (document.getElementById("quiz-nama").value || "").trim().toUpperCase();
-            const kelas = (document.getElementById("quiz-kelas").value || "").trim().toUpperCase();
-            const packIdx = parseInt(document.getElementById("quiz-pack").value, 10) || 0;
-            if (!nama || !kelas) return showToast("Isi Nama dan Kelas terlebih dahulu!", "error");
-            const selectedPack = QUIZ_PACKS[packIdx] || QUIZ_PACKS[0];
-            quizStudent = { nama, kelas };
-            activeQuizTitle = selectedPack.title;
-            activeQuiz = shuffle([...selectedPack.questions]).map(q => ({ ...q, opts: shuffle([...q.opts]) }));
-            quizIndex = 0;
-            quizScore = 0;
-            document.getElementById("quiz-start-card").classList.add("hidden");
-            document.getElementById("quiz-result-card").classList.add("hidden");
-            document.getElementById("quiz-play-card").classList.remove("hidden");
-            document.getElementById("quiz-student-badge").textContent = `${nama} • ${kelas}`;
-            document.getElementById("quiz-active-title").textContent = activeQuizTitle;
-            showQuizQuestion();
-        }
-
-        function showQuizQuestion() {
-            const q = activeQuiz[quizIndex];
-            document.getElementById("quiz-counter").textContent = `Soal ${quizIndex + 1} / ${activeQuiz.length}`;
-            document.getElementById("quiz-question-text").textContent = q.q;
-            document.getElementById("quiz-options-list").innerHTML = q.opts.map(opt => `
-                <button onclick="answerQuiz('${opt.replace(/'/g, "\\'")}')" class="touch-btn w-full text-left px-4 py-3 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50 text-xs sm:text-sm font-medium text-slate-800 transition">
-                    ${opt}
-                </button>
-            `).join("");
-        }
-
-        function answerQuiz(chosen) {
-            if (chosen === activeQuiz[quizIndex].a) quizScore++;
-            quizIndex++;
-            if (quizIndex < activeQuiz.length) showQuizQuestion();
-            else finishQuiz();
-        }
-
-        function finishQuiz() {
-            const finalVal = Math.round((quizScore / activeQuiz.length) * 100);
-            const packCode = (activeQuizTitle.split("—")[0] || "KUIS 1").trim().toUpperCase();
-            document.getElementById("quiz-play-card").classList.add("hidden");
-            document.getElementById("quiz-result-card").classList.remove("hidden");
-            document.getElementById("quiz-result-pack").textContent = activeQuizTitle;
-            document.getElementById("quiz-final-score").textContent = finalVal;
-            document.getElementById("quiz-final-meta").textContent = `${quizStudent.nama} (${quizStudent.kelas}) — Benar ${quizScore} dari ${activeQuiz.length} soal`;
-
-            // Kirim otomatis hasil kuis + Paket Kuis ke Google Sheet (Form)
-            const quizBody = new URLSearchParams({
-                "entry.2135175288": quizStudent.nama,
-                "entry.1567845822": quizStudent.kelas,
-                "entry.1865798893": String(finalVal),
-                "entry.1589942649": packCode
-            });
-            fetch(QUIZ_FORM_RESPONSE, { method: "POST", mode: "no-cors", body: quizBody }).catch(() => {});
-            showToast("Nilai kuis otomatis dikirim ke Google Sheet!", "success");
-        }
-
-        function resetQuiz() {
-            document.getElementById("quiz-result-card").classList.add("hidden");
-            document.getElementById("quiz-start-card").classList.remove("hidden");
-        }
-
-        function sendQuizToWA() {
-            const finalVal = document.getElementById("quiz-final-score").textContent;
-            const msg = `Halo Pak Herlan, hasil ${activeQuizTitle}:\nNama: ${quizStudent.nama}\nKelas: ${quizStudent.kelas}\nBenar: ${quizScore}/${activeQuiz.length}\nNilai: ${finalVal}`;
-            window.open(`https://wa.me/${DEFAULT_WA_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
-        }
-
-        function sendQuizToForm() {
-            const finalVal = document.getElementById("quiz-final-score").textContent;
-            const packCode = (activeQuizTitle.split("—")[0] || "KUIS 1").trim().toUpperCase();
-            const baseUrl = "https://docs.google.com/forms/d/e/1FAIpQLSeYKVeaSQX9lP7r4W2JPaghMPItIny_NqWhcQ4g0KdQ7K527Q/viewform?usp=pp_url";
-            const prefilledUrl = `${baseUrl}&entry.2135175288=${encodeURIComponent(quizStudent.nama)}&entry.1567845822=${encodeURIComponent(quizStudent.kelas)}&entry.1865798893=${encodeURIComponent(finalVal)}&entry.1589942649=${encodeURIComponent(packCode)}`;
-            window.open(prefilledUrl, "_blank");
-        }
-
-        function sendTaskToForm() {
-            const nama = (document.getElementById("ai-nama").value || "").trim().toUpperCase();
-            const kelas = (document.getElementById("ai-kelas").value || "").trim().toUpperCase();
-            const tugasRaw = document.getElementById("ai-tugas").value || "";
-            const tugasKode = tugasRaw.split(" ")[0] || "TG-01";
-            const rawNilai = (document.getElementById("ai-final-score").textContent || "").trim();
-            const nilai = (rawNilai === "-" || rawNilai === "") ? "" : rawNilai;
-            const baseUrl = "https://docs.google.com/forms/d/e/1FAIpQLScqb-DQsmYCBOMGwMYX1C8QJHgwfi0Y77TPszH69DngYnSDzg/viewform?usp=pp_url";
-            const prefilledUrl = `${baseUrl}&entry.2135175288=${encodeURIComponent(nama)}&entry.1567845822=${encodeURIComponent(kelas)}&entry.494087078=${encodeURIComponent(tugasKode)}&entry.1865798893=${encodeURIComponent(nilai)}`;
-            window.open(prefilledUrl, "_blank");
-        }
-
         function sendTaskToWA() {
             const nama = (document.getElementById("ai-nama").value || "").trim().toUpperCase();
             const kelas = (document.getElementById("ai-kelas").value || "").trim().toUpperCase();
             const tugas = document.getElementById("ai-tugas").value;
-            const nilai = document.getElementById("ai-final-score").textContent;
             const file = aiFileName || "tugas_autocad.pdf";
-            const msg = `Halo Pak Herlan, hasil Tugas Jalan & Jembatan:\nNama: ${nama}\nKelas: ${kelas}\nTugas: ${tugas}\nFile: ${file}\nNilai AI: ${nilai}`;
+            const msg = `Halo Pak Herlan, saya ingin konfirmasi pengumpulan Tugas Jalan & Jembatan:\nNama: ${nama}\nKelas: ${kelas}\nTugas: ${tugas}\nFile: ${file}\n(Sudah/akan saya unggah ke Google Form untuk penilaian Guru)`;
             window.open(`https://wa.me/${DEFAULT_WA_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
-        }
-
-        // ================= CONTOH GAMBAR TEKNIS (MODAL PRATINJAU) =================
-        function getEtiketSVG(judul, skala, nomor) {
-            return `
-                <rect x="440" y="295" width="190" height="55" fill="#f8fafc" stroke="#0f172a" stroke-width="1.2"/>
-                <line x1="440" y1="313" x2="630" y2="313" stroke="#0f172a" stroke-width="0.8"/>
-                <line x1="440" y1="331" x2="630" y2="331" stroke="#0f172a" stroke-width="0.8"/>
-                <line x1="560" y1="331" x2="560" y2="350" stroke="#0f172a" stroke-width="0.8"/>
-                <text x="535" y="307" font-size="7.5" font-weight="bold" text-anchor="middle" fill="#0f172a">SMK NEGERI 2 TASIKMALAYA - XI DPIB</text>
-                <text x="446" y="325" font-size="7" font-weight="bold" fill="#0f172a">${judul}</text>
-                <text x="446" y="343" font-size="7" fill="#334155">SKALA: ${skala}</text>
-                <text x="566" y="343" font-size="7" font-weight="bold" fill="#ea580c">NO: ${nomor}</text>
-            `;
-        }
-
-        const SAMPLE_DRAWINGS = {
-            "TG-01A": {
-                title: "TG-01A — Denah Alinyemen Horizontal: Full Circle / FC (Skala 1:500)",
-                checklist: [
-                    "Tikungan berbentuk busur lingkaran penuh (TC ke CT) tanpa lengkung peralihan.",
-                    "Garis sumbu (as jalan) menggunakan tipe garis strip-titik (Center).",
-                    "Terdapat penomoran patok STA tiap 50 m / 100 m beserta nilai jari-jari R.",
-                    "Dilengkapi kop/etiket standar SMK Negeri 2 Tasikmalaya."
-                ],
-                svg: `
-                    <svg viewBox="0 0 640 360" class="w-full h-auto block bg-white font-sans">
-                        <rect x="10" y="10" width="620" height="340" fill="none" stroke="#0f172a" stroke-width="2"/>
-                        <path d="M 40 240 L 240 240 Q 340 240 390 160 L 490 60" fill="none" stroke="#cbd5e1" stroke-width="76"/>
-                        <path d="M 40 240 L 240 240 Q 340 240 390 160 L 490 60" fill="none" stroke="#0f172a" stroke-width="2"/>
-                        <path d="M 40 240 L 240 240 Q 340 240 390 160 L 490 60" fill="none" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="10,4,2,4"/>
-                        <line x1="80" y1="190" x2="80" y2="290" stroke="#2563eb" stroke-width="1"/>
-                        <text x="64" y="302" font-size="8" font-weight="bold" fill="#2563eb">STA 0+000</text>
-                        <line x1="240" y1="190" x2="240" y2="290" stroke="#2563eb" stroke-width="1"/>
-                        <text x="225" y="302" font-size="8" font-weight="bold" fill="#2563eb">TC (STA 0+100)</text>
-                        <text x="385" y="140" font-size="8" font-weight="bold" fill="#0f172a">Full Circle (FC) • R = 60 m</text>
-                        <g transform="translate(55,60)">
-                            <polygon points="0,-22 -7,0 7,0" fill="#0f172a"/>
-                            <text x="-4" y="14" font-size="10" font-weight="bold" fill="#0f172a">U</text>
-                        </g>
-                        ${getEtiketSVG("ALINYEMEN HORIZONTAL - FC", "1:500", "TG-01A")}
-                    </svg>
-                `
-            },
-            "TG-01B": {
-                title: "TG-01B — Denah Alinyemen Horizontal: Spiral-Circle-Spiral / SCS (Skala 1:500)",
-                checklist: [
-                    "Terdapat lengkung peralihan (Spiral/Ls) di awal dan akhir busur lingkaran (Circle/Lc).",
-                    "Titik penting TS, SC, CS, dan ST diberi notasi dengan jelas.",
-                    "Garis sumbu (as jalan) menggunakan tipe garis strip-titik (Center).",
-                    "Dilengkapi kop/etiket standar SMK Negeri 2 Tasikmalaya."
-                ],
-                svg: `
-                    <svg viewBox="0 0 640 360" class="w-full h-auto block bg-white font-sans">
-                        <rect x="10" y="10" width="620" height="340" fill="none" stroke="#0f172a" stroke-width="2"/>
-                        <path d="M 40 250 L 170 250 C 260 250 320 205 370 150 C 420 95 470 70 530 60" fill="none" stroke="#cbd5e1" stroke-width="72"/>
-                        <path d="M 40 250 L 170 250 C 260 250 320 205 370 150 C 420 95 470 70 530 60" fill="none" stroke="#0f172a" stroke-width="2"/>
-                        <path d="M 40 250 L 170 250 C 260 250 320 205 370 150 C 420 95 470 70 530 60" fill="none" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="10,4,2,4"/>
-                        <circle cx="170" cy="250" r="3.5" fill="#2563eb"/>
-                        <text x="155" y="272" font-size="8" font-weight="bold" fill="#2563eb">TS</text>
-                        <circle cx="275" cy="222" r="3.5" fill="#2563eb"/>
-                        <text x="275" y="242" font-size="8" font-weight="bold" fill="#2563eb">SC</text>
-                        <circle cx="385" cy="135" r="3.5" fill="#2563eb"/>
-                        <text x="395" y="145" font-size="8" font-weight="bold" fill="#2563eb">CS</text>
-                        <circle cx="485" cy="72" r="3.5" fill="#2563eb"/>
-                        <text x="485" y="92" font-size="8" font-weight="bold" fill="#2563eb">ST</text>
-                        <text x="210" y="205" font-size="7.5" font-weight="bold" fill="#0f172a">Spiral (Ls)</text>
-                        <text x="310" y="155" font-size="8" font-weight="bold" fill="#ea580c">Circle (Lc)</text>
-                        <text x="420" y="105" font-size="7.5" font-weight="bold" fill="#0f172a">Spiral (Ls)</text>
-                        <g transform="translate(55,60)">
-                            <polygon points="0,-22 -7,0 7,0" fill="#0f172a"/>
-                            <text x="-4" y="14" font-size="10" font-weight="bold" fill="#0f172a">U</text>
-                        </g>
-                        ${getEtiketSVG("ALINYEMEN HORIZONTAL - SCS", "1:500", "TG-01B")}
-                    </svg>
-                `
-            },
-            "TG-01C": {
-                title: "TG-01C — Denah Alinyemen Horizontal: Spiral-Spiral / SS (Skala 1:500)",
-                checklist: [
-                    "Tikungan terdiri dari 2 lengkung peralihan (spiral) yang bertemu langsung di titik SC (tanpa busur lingkaran penuh).",
-                    "Titik TS, SC (puncak pertemuan spiral), dan ST diberi notasi jelas.",
-                    "Garis sumbu (as jalan) menggunakan tipe garis strip-titik (Center).",
-                    "Dilengkapi kop/etiket standar SMK Negeri 2 Tasikmalaya."
-                ],
-                svg: `
-                    <svg viewBox="0 0 640 360" class="w-full h-auto block bg-white font-sans">
-                        <rect x="10" y="10" width="620" height="340" fill="none" stroke="#0f172a" stroke-width="2"/>
-                        <path d="M 40 250 L 180 250 Q 320 250 380 150 L 450 55" fill="none" stroke="#cbd5e1" stroke-width="72"/>
-                        <path d="M 40 250 L 180 250 Q 320 250 380 150 L 450 55" fill="none" stroke="#0f172a" stroke-width="2"/>
-                        <path d="M 40 250 L 180 250 Q 320 250 380 150 L 450 55" fill="none" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="10,4,2,4"/>
-                        <circle cx="180" cy="250" r="3.5" fill="#2563eb"/>
-                        <text x="165" y="272" font-size="8" font-weight="bold" fill="#2563eb">TS</text>
-                        <circle cx="322" cy="212" r="4" fill="#ea580c"/>
-                        <text x="332" y="224" font-size="8.5" font-weight="bold" fill="#ea580c">SC (Puncak Spiral)</text>
-                        <circle cx="395" cy="128" r="3.5" fill="#2563eb"/>
-                        <text x="405" y="138" font-size="8" font-weight="bold" fill="#2563eb">ST</text>
-                        <text x="225" y="205" font-size="7.5" font-weight="bold" fill="#0f172a">Spiral (Ls)</text>
-                        <text x="360" y="175" font-size="7.5" font-weight="bold" fill="#0f172a">Spiral (Ls)</text>
-                        <g transform="translate(55,60)">
-                            <polygon points="0,-22 -7,0 7,0" fill="#0f172a"/>
-                            <text x="-4" y="14" font-size="10" font-weight="bold" fill="#0f172a">U</text>
-                        </g>
-                        ${getEtiketSVG("ALINYEMEN HORIZONTAL - SS", "1:500", "TG-01C")}
-                    </svg>
-                `
-            },
-            "TG-02": {
-                title: "TG-02 — Potongan Melintang / Cross Section Jalan (Skala 1:50)",
-                checklist: [
-                    "Urutan lapisan lengkap: Subgrade, Subbase, Base Course, Surface Course.",
-                    "Kemiringan melintang (cross slope) 2% - 3% tergambar dan diberi notasi.",
-                    "Terdapat bahu jalan, saluran samping/trotoar, arsiran (hatch), dan dimensi.",
-                    "Etiket/kop gambar A3 lengkap."
-                ],
-                svg: `
-                    <svg viewBox="0 0 640 360" class="w-full h-auto block bg-white font-sans">
-                        <rect x="10" y="10" width="620" height="340" fill="none" stroke="#0f172a" stroke-width="2"/>
-                        <line x1="320" y1="40" x2="320" y2="280" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="10,4,2,4"/>
-                        <text x="310" y="34" font-size="9" font-weight="bold" fill="#ef4444">CL (AS)</text>
-                        <!-- Lapisan Perkerasan -->
-                        <polygon points="120,165 320,150 520,165 520,180 320,165 120,180" fill="#475569" stroke="#0f172a" stroke-width="1"/>
-                        <polygon points="120,180 320,165 520,180 520,205 320,190 120,205" fill="#94a3b8" stroke="#0f172a" stroke-width="1"/>
-                        <polygon points="120,205 320,190 520,205 520,235 320,220 120,235" fill="#cbd5e1" stroke="#0f172a" stroke-width="1"/>
-                        <rect x="70" y="235" width="500" height="35" fill="#fde68a" stroke="#0f172a" stroke-width="1"/>
-                        <!-- Bahu & Saluran -->
-                        <polygon points="75,172 120,165 120,180 75,187" fill="#e2e8f0" stroke="#0f172a" stroke-width="1"/>
-                        <polygon points="520,165 565,172 565,187 520,180" fill="#e2e8f0" stroke="#0f172a" stroke-width="1"/>
-                        <polygon points="40,172 75,172 68,215 47,215" fill="#bae6fd" stroke="#0f172a" stroke-width="1.2"/>
-                        <polygon points="565,172 600,172 593,215 572,215" fill="#bae6fd" stroke="#0f172a" stroke-width="1.2"/>
-                        <!-- Notasi & Dimensi -->
-                        <text x="195" y="148" font-size="8" font-weight="bold" fill="#2563eb">Cross Slope 2%</text>
-                        <text x="380" y="148" font-size="8" font-weight="bold" fill="#2563eb">Cross Slope 2%</text>
-                        <text x="330" y="162" font-size="7.5" fill="#ffffff" font-weight="bold">Surface Course (Aspal)</text>
-                        <text x="330" y="185" font-size="7.5" fill="#0f172a" font-weight="bold">Base Course</text>
-                        <text x="330" y="213" font-size="7.5" fill="#0f172a" font-weight="bold">Subbase Course</text>
-                        <text x="275" y="256" font-size="8" fill="#0f172a" font-weight="bold">Subgrade (Tanah Dasar)</text>
-                        <line x1="120" y1="115" x2="520" y2="115" stroke="#0f172a" stroke-width="1"/>
-                        <line x1="120" y1="108" x2="120" y2="122" stroke="#0f172a" stroke-width="1"/>
-                        <line x1="520" y1="108" x2="520" y2="122" stroke="#0f172a" stroke-width="1"/>
-                        <text x="285" y="109" font-size="8.5" font-weight="bold" fill="#0f172a">LEBAR JALAN 7.00 m</text>
-                        ${getEtiketSVG("POTONGAN MELINTANG JALAN", "1:50", "TG-02")}
-                    </svg>
-                `
-            },
-            "TG-03": {
-                title: "TG-03 — Tampak & Potongan Jembatan Sederhana (Skala 1:100)",
-                checklist: [
-                    "Bangunan atas jelas: lantai kendaraan, gelagar (girder), dan sandaran (railing).",
-                    "Bangunan bawah lengkap: abutmen, pilar tengah, pondasi, dan timbunan oprit.",
-                    "Terdapat elevasi muka air (MAB/MAN) dan garis sumbu.",
-                    "Dilengkapi notasi dan etiket standar DPIB."
-                ],
-                svg: `
-                    <svg viewBox="0 0 640 360" class="w-full h-auto block bg-white font-sans">
-                        <rect x="10" y="10" width="620" height="340" fill="none" stroke="#0f172a" stroke-width="2"/>
-                        <!-- Oprit kiri & kanan -->
-                        <polygon points="30,150 130,150 130,270 30,270" fill="#fde68a" stroke="#0f172a" stroke-width="1"/>
-                        <polygon points="510,150 610,150 610,270 510,270" fill="#fde68a" stroke="#0f172a" stroke-width="1"/>
-                        <!-- Air sungai -->
-                        <rect x="130" y="220" width="380" height="50" fill="#bae6fd" stroke="#0284c7" stroke-width="1"/>
-                        <text x="280" y="242" font-size="8" font-weight="bold" fill="#0369a1">Muka Air Normal (MAN)</text>
-                        <!-- Abutmen & Pilar -->
-                        <polygon points="115,145 145,145 155,270 115,270" fill="#94a3b8" stroke="#0f172a" stroke-width="1.2"/>
-                        <polygon points="495,145 525,145 525,270 485,270" fill="#94a3b8" stroke="#0f172a" stroke-width="1.2"/>
-                        <rect x="305" y="155" width="30" height="115" fill="#94a3b8" stroke="#0f172a" stroke-width="1.2"/>
-                        <!-- Lantai & Gelagar -->
-                        <rect x="115" y="132" width="410" height="14" fill="#475569" stroke="#0f172a" stroke-width="1.2"/>
-                        <rect x="130" y="146" width="380" height="12" fill="#64748b" stroke="#0f172a" stroke-width="1.2"/>
-                        <!-- Railing -->
-                        <line x1="115" y1="114" x2="525" y2="114" stroke="#0f172a" stroke-width="1.5"/>
-                        <line x1="115" y1="123" x2="525" y2="123" stroke="#0f172a" stroke-width="1"/>
-                        <!-- Label -->
-                        <text x="58" y="175" font-size="8" font-weight="bold" fill="#0f172a">Oprit</text>
-                        <text x="548" y="175" font-size="8" font-weight="bold" fill="#0f172a">Oprit</text>
-                        <text x="275" y="106" font-size="8" font-weight="bold" fill="#0f172a">Railing / Sandaran</text>
-                        <text x="175" y="168" font-size="7.5" font-weight="bold" fill="#0f172a">Gelagar (Girder)</text>
-                        <text x="118" y="284" font-size="7.5" font-weight="bold" fill="#0f172a">Abutmen</text>
-                        <text x="307" y="284" font-size="7.5" font-weight="bold" fill="#0f172a">Pilar</text>
-                        <text x="488" y="284" font-size="7.5" font-weight="bold" fill="#0f172a">Abutmen</text>
-                        ${getEtiketSVG("TAMPAK JEMBATAN SEDERHANA", "1:100", "TG-03")}
-                    </svg>
-                `
-            },
-            "TG-04": {
-                title: "TG-04 — Detail Drainase / Box Culvert (Skala 1:20)",
-                checklist: [
-                    "Potongan beton bertulang box culvert lengkap dengan ketebalan dinding & pelat.",
-                    "Terdapat arsiran beton, lantai kerja, dan tanah urug di sekeliling saluran.",
-                    "Dimensi ruang dalam (lebar × tinggi) presisi dan jelas.",
-                    "Kop/etiket standar SMK Negeri 2 Tasikmalaya."
-                ],
-                svg: `
-                    <svg viewBox="0 0 640 360" class="w-full h-auto block bg-white font-sans">
-                        <rect x="10" y="10" width="620" height="340" fill="none" stroke="#0f172a" stroke-width="2"/>
-                        <!-- Tanah Urug -->
-                        <rect x="90" y="60" width="320" height="220" fill="#fef3c7" stroke="#b45309" stroke-width="1" stroke-dasharray="4,2"/>
-                        <!-- Badan Box Culvert Beton -->
-                        <rect x="160" y="100" width="180" height="150" fill="#94a3b8" stroke="#0f172a" stroke-width="2"/>
-                        <!-- Rongga dalam -->
-                        <rect x="188" y="128" width="124" height="94" fill="#e0f2fe" stroke="#0f172a" stroke-width="1.5"/>
-                        <!-- Lantai kerja -->
-                        <rect x="145" y="250" width="210" height="16" fill="#cbd5e1" stroke="#0f172a" stroke-width="1"/>
-                        <!-- Dimensi -->
-                        <text x="218" y="178" font-size="9" font-weight="bold" fill="#0369a1">ALIRAN AIR</text>
-                        <line x1="188" y1="88" x2="312" y2="88" stroke="#0f172a" stroke-width="1"/>
-                        <text x="230" y="83" font-size="8" font-weight="bold" fill="#0f172a">120 cm</text>
-                        <line x1="142" y1="128" x2="142" y2="222" stroke="#0f172a" stroke-width="1"/>
-                        <text x="105" y="178" font-size="8" font-weight="bold" fill="#0f172a">100 cm</text>
-                        <text x="352" y="118" font-size="7.5" font-weight="bold" fill="#0f172a">Dinding Beton K-300</text>
-                        <text x="352" y="130" font-size="7.5" fill="#334155">Tebal t = 20 cm</text>
-                        <text x="362" y="261" font-size="7.5" font-weight="bold" fill="#0f172a">Lantai Kerja t = 10 cm</text>
-                        ${getEtiketSVG("DETAIL BOX CULVERT", "1:20", "TG-04")}
-                    </svg>
-                `
-            },
-            "TG-05": {
-                title: "TG-05 — Detail Abutmen & Oprit Jembatan (Skala 1:50)",
-                checklist: [
-                    "Potongan memanjang abutmen beton bertulang, dinding sayap, dan pelat injak.",
-                    "Timbunan tanah oprit beserta arsiran tanah tergambar rapi.",
-                    "Elevasi muka air banjir/normal serta dimensi pondasi jelas.",
-                    "Kop/etiket standar SMK Negeri 2 Tasikmalaya."
-                ],
-                svg: `
-                    <svg viewBox="0 0 640 360" class="w-full h-auto block bg-white font-sans">
-                        <rect x="10" y="10" width="620" height="340" fill="none" stroke="#0f172a" stroke-width="2"/>
-                        <!-- Tanah Oprit -->
-                        <polygon points="40,100 220,100 220,275 40,275" fill="#fde68a" stroke="#0f172a" stroke-width="1"/>
-                        <!-- Pelat Injak -->
-                        <rect x="95" y="92" width="125" height="12" fill="#475569" stroke="#0f172a" stroke-width="1.2"/>
-                        <!-- Struktur Abutmen -->
-                        <polygon points="220,90 275,90 275,140 295,140 295,235 330,235 330,275 180,275 180,235 220,235" fill="#94a3b8" stroke="#0f172a" stroke-width="1.8"/>
-                        <!-- Muka Air -->
-                        <line x1="295" y1="195" x2="560" y2="195" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="6,3"/>
-                        <text x="355" y="189" font-size="8" font-weight="bold" fill="#0284c7">MAB +3.20 m</text>
-                        <!-- Label -->
-                        <text x="105" y="84" font-size="8" font-weight="bold" fill="#0f172a">Pelat Injak</text>
-                        <text x="70" y="175" font-size="8.5" font-weight="bold" fill="#0f172a">Timbunan Oprit</text>
-                        <text x="230" y="190" font-size="8" font-weight="bold" fill="#0f172a">Abutmen</text>
-                        <text x="210" y="260" font-size="8" font-weight="bold" fill="#0f172a">Telapak Pondasi</text>
-                        <text x="280" y="128" font-size="7.5" font-weight="bold" fill="#ea580c">Elastomer / Dudukan Gelagar</text>
-                        ${getEtiketSVG("DETAIL ABUTMEN & OPRIT", "1:50", "TG-05")}
-                    </svg>
-                `
-            },
-            "TG-06": {
-                title: "TG-06 — Detail Gelagar, Lantai Jembatan & Railing (Skala 1:20)",
-                checklist: [
-                    "Potongan melintang bangunan atas: balok gelagar (girder), diafragma, dan pelat lantai.",
-                    "Terdapat trotoar di kiri/kanan beserta sandaran (railing) yang proporsional.",
-                    "Ukuran jarak antar gelagar, ketebalan pelat lantai, dan notasi material jelas.",
-                    "Kop/etiket standar SMK Negeri 2 Tasikmalaya."
-                ],
-                svg: `
-                    <svg viewBox="0 0 640 360" class="w-full h-auto block bg-white font-sans">
-                        <rect x="10" y="10" width="620" height="340" fill="none" stroke="#0f172a" stroke-width="2"/>
-                        <!-- Railing Kiri & Kanan -->
-                        <rect x="65" y="85" width="10" height="55" fill="#475569"/>
-                        <rect x="505" y="85" width="10" height="55" fill="#475569"/>
-                        <line x1="60" y1="90" x2="100" y2="90" stroke="#0f172a" stroke-width="2"/>
-                        <line x1="480" y1="90" x2="520" y2="90" stroke="#0f172a" stroke-width="2"/>
-                        <!-- Trotoar -->
-                        <rect x="60" y="125" width="65" height="20" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.2"/>
-                        <rect x="455" y="125" width="65" height="20" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.2"/>
-                        <!-- Pelat Lantai Kendaraan -->
-                        <rect x="60" y="145" width="460" height="24" fill="#94a3b8" stroke="#0f172a" stroke-width="1.5"/>
-                        <!-- 4 Balok Gelagar / Girder -->
-                        <rect x="105" y="169" width="28" height="82" fill="#64748b" stroke="#0f172a" stroke-width="1.5"/>
-                        <rect x="215" y="169" width="28" height="82" fill="#64748b" stroke="#0f172a" stroke-width="1.5"/>
-                        <rect x="325" y="169" width="28" height="82" fill="#64748b" stroke="#0f172a" stroke-width="1.5"/>
-                        <rect x="435" y="169" width="28" height="82" fill="#64748b" stroke="#0f172a" stroke-width="1.5"/>
-                        <!-- Diafragma -->
-                        <rect x="133" y="185" width="82" height="36" fill="#cbd5e1" stroke="#0f172a" stroke-width="1"/>
-                        <rect x="243" y="185" width="82" height="36" fill="#cbd5e1" stroke="#0f172a" stroke-width="1"/>
-                        <rect x="353" y="185" width="82" height="36" fill="#cbd5e1" stroke="#0f172a" stroke-width="1"/>
-                        <!-- Label -->
-                        <text x="68" y="119" font-size="7.5" font-weight="bold" fill="#0f172a">Trotoar</text>
-                        <text x="463" y="119" font-size="7.5" font-weight="bold" fill="#0f172a">Trotoar</text>
-                        <text x="235" y="161" font-size="8" font-weight="bold" fill="#ffffff">Pelat Lantai t = 25 cm</text>
-                        <text x="155" y="206" font-size="7.5" font-weight="bold" fill="#0f172a">Diafragma</text>
-                        <text x="200" y="266" font-size="8" font-weight="bold" fill="#0f172a">Balok Gelagar (Girder) 4 Buah</text>
-                        ${getEtiketSVG("DETAIL GELAGAR & LANTAI", "1:20", "TG-06")}
-                    </svg>
-                `
-            }
-        };
-
-        function openSampleModal(code) {
-            const data = SAMPLE_DRAWINGS[code];
-            if (!data) return;
-            document.getElementById("sample-modal-title").textContent = data.title;
-            document.getElementById("sample-modal-svg").innerHTML = data.svg;
-            document.getElementById("sample-modal-checklist").innerHTML = `
-                <p class="font-bold text-slate-900 mb-1">Poin Utama Penilaian (Rubrik):</p>
-                <ul class="list-disc pl-4 space-y-0.5 text-slate-600">
-                    ${data.checklist.map(item => `<li>${item}</li>`).join("")}
-                </ul>
-            `;
-            document.getElementById("sample-drawing-modal").classList.remove("hidden");
-            lucide.createIcons();
-        }
-
-        function closeSampleModal() {
-            document.getElementById("sample-drawing-modal").classList.add("hidden");
         }
 
         // ================= INISIALISASI =================
         window.onload = function() {
             renderModuleList();
             updateProgress();
-            renderRekap();
             lucide.createIcons();
         };
     </script>
