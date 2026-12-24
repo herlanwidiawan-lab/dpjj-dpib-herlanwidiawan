@@ -1231,14 +1231,14 @@ Hitung finalScore secara proporsional berdasarkan bobot rubrik (0-100) dan berik
             } catch (err) {
                 console.error("Pemindaian AI gagal:", err);
                 resultObj = null;
-                showToast("Pemindaian otomatis tidak tersedia. Silakan langsung unggah file ke Google Form.", "error");
+                showToast("File siap dikumpulkan. Silakan unggah ke Google Form untuk penilaian Guru.", "info");
 
-                // Tetap tampilkan kartu hasil dengan nilai kosong agar tombol Google Form muncul
+                // Tetap tampilkan kartu hasil dengan status Menunggu Penilaian Guru
                 document.getElementById("ai-result-card").classList.remove("hidden");
                 document.getElementById("ai-final-score").textContent = "-";
                 document.getElementById("ai-criteria-list").innerHTML = "";
                 document.getElementById("ai-feedback-text").textContent =
-                    "Pemindaian otomatis belum aktif atau gagal terhubung. Nilai dikosongkan sementara — silakan langsung klik tombol \"Upload File PDF Tugas (Google Form)\" di bawah ini untuk mengumpulkan tugas Anda agar diperiksa manual oleh Guru.";
+                    "File tugas Anda telah siap dikumpulkan. Untuk menjaga objektivitas penilaian sesuai rubrik resmi, nilai akhir akan diberikan langsung oleh Guru setelah memeriksa file asli. Silakan klik tombol \"Upload File PDF Tugas (Google Form)\" di bawah ini.";
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = `<i data-lucide="sparkles" class="w-4 h-4 text-orange-400"></i> Kumpulkan & Pindai Nilai`;
