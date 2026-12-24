@@ -398,36 +398,40 @@
                     </div>
                     <div id="rubric-list" class="space-y-2"></div>
                     <button onclick="addRubricItem()" class="touch-btn w-full border border-dashed border-slate-300 hover:border-orange-400 text-slate-600 hover:text-orange-600 text-xs font-bold py-2 rounded-xl flex items-center justify-center gap-1.5 transition">
-                        <i data-lucide="plus" class="w-4 h-4"></i> Tambah Kriteria
+                        <i data-lucide="plus" class="w-4 h-4"></i> Tambah Kriteria Rubrik
                     </button>
-
-                    <!-- Bilah Ganti PIN Guru -->
-                    <div class="pt-3 mt-1 border-t border-slate-200 space-y-2">
-                        <p class="text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
-                            <i data-lucide="key-round" class="w-3.5 h-3.5 text-orange-500"></i> Ganti PIN Mode Guru
-                        </p>
-                        <div class="flex items-center gap-2">
-                            <input id="new-teacher-pin" type="password" inputmode="numeric" placeholder="Masukkan PIN baru (min. 4 digit)" class="touch-btn flex-1 px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-orange-500 outline-none">
-                            <button onclick="changeTeacherPin()" class="touch-btn px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shrink-0 transition">
-                                Simpan PIN
-                            </button>
-                        </div>
-                        <p class="text-[10px] text-slate-500">PIN tersimpan otomatis di perangkat ini (bawaan: 1234).</p>
-                    </div>
                 </div>
 
-                <!-- Daftar 6 Tugas Gambar AutoCAD (Format PDF A3) -->
+                <!-- Daftar 8 Tugas Gambar AutoCAD (Format PDF A3) -->
                 <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2.5">
                     <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
-                        <i data-lucide="file-text" class="w-4 h-4 text-orange-500"></i> Daftar 6 Tugas Gambar AutoCAD (Format PDF A3)
+                        <i data-lucide="file-text" class="w-4 h-4 text-orange-500"></i> Daftar Tugas Gambar AutoCAD (Format PDF A3)
                     </h3>
                     <div class="space-y-2 text-[11px] leading-relaxed">
                         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
                             <div>
-                                <p class="font-bold text-slate-900">TG-01 — Denah Alinyemen Horizontal Jalan (Skala 1:500 / 1:1000)</p>
-                                <p class="text-slate-600 mt-0.5"><span class="italic font-semibold text-slate-700">Output PDF:</span> Trase jalan lurus &amp; 1 tikungan lengkap dengan garis as (sumbu), patok STA tiap 50 m/100 m, lebar jalan + bahu + saluran, dan etiket A3.</p>
+                                <p class="font-bold text-slate-900">TG-01A — Denah Alinyemen Horizontal: Tikungan Full Circle / FC (Skala 1:500 / 1:1000)</p>
+                                <p class="text-slate-600 mt-0.5"><span class="italic font-semibold text-slate-700">Output PDF:</span> Tikungan berbentuk busur lingkaran penuh untuk sudut belok kecil/landai (fokus utama praktik), lengkap dengan garis as (sumbu), patok STA, lebar jalan + bahu + saluran, dan etiket A3.</p>
                             </div>
-                            <button onclick="openSampleModal('TG-01')" class="inline-flex items-center gap-1.5 text-[11px] font-bold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-3 py-1.5 rounded-lg transition">
+                            <button onclick="openSampleModal('TG-01A')" class="inline-flex items-center gap-1.5 text-[11px] font-bold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-3 py-1.5 rounded-lg transition">
+                                <i data-lucide="eye" class="w-3.5 h-3.5"></i> Lihat Contoh Gambar
+                            </button>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                            <div>
+                                <p class="font-bold text-slate-900">TG-01B — Denah Alinyemen Horizontal: Tikungan Spiral-Circle-Spiral / SCS (Skala 1:500 / 1:1000)</p>
+                                <p class="text-slate-600 mt-0.5"><span class="italic font-semibold text-slate-700">Output PDF:</span> Tikungan yang dilengkapi lengkung peralihan (spiral) di awal dan akhir busur lingkaran untuk jalan berkecepatan tinggi, lengkap dengan titik TS–SC–CS–ST, patok STA, dan etiket A3.</p>
+                            </div>
+                            <button onclick="openSampleModal('TG-01B')" class="inline-flex items-center gap-1.5 text-[11px] font-bold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-3 py-1.5 rounded-lg transition">
+                                <i data-lucide="eye" class="w-3.5 h-3.5"></i> Lihat Contoh Gambar
+                            </button>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                            <div>
+                                <p class="font-bold text-slate-900">TG-01C — Denah Alinyemen Horizontal: Tikungan Spiral-Spiral / SS (Skala 1:500 / 1:1000)</p>
+                                <p class="text-slate-600 mt-0.5"><span class="italic font-semibold text-slate-700">Output PDF:</span> Tikungan dengan lengkung peralihan (spiral) saja tanpa busur lingkaran penuh, lengkap dengan titik TS–SC–ST, garis as, patok STA, dan etiket A3.</p>
+                            </div>
+                            <button onclick="openSampleModal('TG-01C')" class="inline-flex items-center gap-1.5 text-[11px] font-bold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-3 py-1.5 rounded-lg transition">
                                 <i data-lucide="eye" class="w-3.5 h-3.5"></i> Lihat Contoh Gambar
                             </button>
                         </div>
@@ -495,7 +499,9 @@
                                 <option value="XI DPIB 4">XI DPIB 4</option>
                             </select>
                             <select id="ai-tugas" class="touch-btn px-3 py-2.5 text-sm rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-orange-500 outline-none">
-                                <option value="TG-01 — Denah Alinyemen Horizontal Jalan">TG-01 — Denah Alinyemen Horizontal</option>
+                                <option value="TG-01A — Denah Alinyemen Horizontal: Tikungan Full Circle (FC)">TG-01A — Alinyemen Horizontal (FC)</option>
+                                <option value="TG-01B — Denah Alinyemen Horizontal: Tikungan Spiral-Circle-Spiral (SCS)">TG-01B — Alinyemen Horizontal (SCS)</option>
+                                <option value="TG-01C — Denah Alinyemen Horizontal: Tikungan Spiral-Spiral (SS)">TG-01C — Alinyemen Horizontal (SS)</option>
                                 <option value="TG-02 — Potongan Melintang / Cross Section Jalan">TG-02 — Potongan Melintang Jalan</option>
                                 <option value="TG-03 — Tampak & Potongan Jembatan Sederhana">TG-03 — Tampak &amp; Potongan Jembatan</option>
                                 <option value="TG-04 — Detail Drainase / Box Culvert & Etiket">TG-04 — Detail Drainase / Box Culvert</option>
@@ -751,6 +757,32 @@
         let lastAIResult = null;
         let teacherUnlocked = false;
         let teacherPin = localStorage.getItem("edujj_teacher_pin") || "1234";
+
+        // Rubrik Penilaian Spesifik per Tugas (TG-01A FC, TG-01B SCS, TG-01C SS)
+        const TASK_SPECIFIC_RUBRICS = {
+            "TG-01A": [
+                { name: "Persiapan & Layer", weight: 15, desc: "Sangat Baik (85-100%): Semua layer, warna, linetype, dan lineweight sesuai; file .dwg & .pdf sesuai format nama. Baik (70-84%): Mayoritas layer benar; 1-2 ketidaksesuaian linetype atau LTSCALE; file lengkap. Cukup (55-69%): Beberapa objek menumpuk di layer 0; linetype belum jelas; salah satu file tidak sesuai format. Kurang (<55%): Tanpa manajemen layer; objek di layer 0; file tidak sesuai atau gagal dibuka." },
+                { name: "Akurasi Geometri FC", weight: 30, desc: "Sangat Baik (85-100%): Segmen, sudut Δ = 30°, dan Fillet R = 100 m presisi; garis bantu PI tetap ada; sumbu menyatu rapi. Baik (70-84%): Geometri mendekati tepat (selisih kecil pada trim/garis bantu); busur Fillet mulus. Cukup (55-69%): Sudut atau radius menyimpang; garis bantu PI terhapus atau sumbu terputus tidak rapi. Kurang (<55%): Bentuk tidak sesuai Full Circle; salah arah belok/sudut; geometri gagal dibuat." },
+                { name: "Kelengkapan Penampang", weight: 20, desc: "Sangat Baik (85-100%): Offset perkerasan 6,00 m dan bahu jalan 1,50 m konsisten di bagian lurus maupun tikungan. Baik (70-84%): Lebar benar, namun ada sedikit overlap atau celah di pertemuan TC/CT. Cukup (55-69%): Salah satu sisi perkerasan atau bahu kurang tepat atau terputus di tikungan. Kurang (<55%): Hanya menggambar sumbu saja; lebar perkerasan dan bahu tidak digambar." },
+                { name: "STA, Dimensi & Simbol", weight: 20, desc: "Sangat Baik (85-100%): Interval STA tepat per 25 m; label TC, CT, PI, R, Δ, dimensi, & arah utara lengkap, tanpa tabrakan. Baik (70-84%): STA dan label utama lengkap; 1-2 teks sedikit menabrak garis atau kurang proporsional. Cukup (55-69%): Urutan STA terlewat/salah interval; beberapa label teknis (TC/CT atau utara) hilang. Kurang (<55%): Tanpa notasi STA dan keterangan teknis; teks tidak terbaca." },
+                { name: "Layout, Skala & Etiket", weight: 15, desc: "Sangat Baik (85-100%): A3 landscape, skala 1:1000 terverifikasi di viewport, judul & etiket DPIB terisi penuh, rapi. Baik (70-84%): Layout A3 & skala benar; etiket ada bagian kosong minor atau margin kurang seimbang. Cukup (55-69%): Skala viewport meleset/tidak terkunci atau denah terpotong di tepi kertas. Kurang (<55%): Tanpa layout/paper space; gambar menumpuk di etiket atau tidak beraturan." }
+            ],
+            "TG-01B": [
+                { name: "Persiapan & Layer", weight: 15, desc: "Sangat Baik (85-100%): Seluruh layer sesuai nama, warna, linetype, dan lineweight; LTSCALE proporsional; file .dwg & .pdf sesuai format. Baik (70-84%): Mayoritas layer benar; 1-2 ketidaksesuaian ketebalan atau LTSCALE; kedua file lengkap. Cukup (55-69%): Beberapa objek berada di layer 0; jenis garis belum jelas; salah satu file tidak sesuai format. Kurang (<55%): Tanpa manajemen layer; semua objek menumpuk di layer 0; file gagal dibuka atau format salah." },
+                { name: "Akurasi Geometri & Kurva SCS", weight: 35, desc: "Sangat Baik (85-100%): Plot titik bantu spiral P0-P10 presisi & mulus; sambungan TS-SC-CS-ST menyatu tanpa patahan; radius R = 150 m tepat; mirror simetris terhadap garis bagi sudut PI. Baik (70-84%): Kurva SCS mendekati tepat dan mulus; selisih kecil pada join atau titik sambung SC/CS; garis bantu PI tetap ada. Cukup (55-69%): Lengkung spiral terlihat patah/tidak halus atau titik bantu meleset; sisi keluar kurang simetris; garis bantu PI terhapus. Kurang (<55%): Tidak membentuk tikungan SCS; sudut Δ atau radius salah; geometri tidak dapat diverifikasi." },
+                { name: "Kelengkapan Penampang", weight: 15, desc: "Sangat Baik (85-100%): Offset tepi perkerasan (6,00 m) dan bahu jalan (2 x 1,50 m) konsisten di lurus, spiral, maupun lingkaran tanpa overlap/celah. Baik (70-84%): Lebar perkerasan dan bahu jalan benar; sedikit ketidakrapian di pertemuan TS/SC/CS/ST. Cukup (55-69%): Salah satu sisi perkerasan atau bahu terputus atau tidak seragam pada bagian kurva. Kurang (<55%): Hanya menggambar garis sumbu saja; perkerasan dan bahu jalan tidak digambar." },
+                { name: "STA, Label SCS & Simbol", weight: 20, desc: "Sangat Baik (85-100%): Interval STA tepat per 25 m; seluruh label titik kunci (PI, TS, SC, CS, ST), parameter (R, Ls, Lc, Ts, Δ), dimensi lebar, dan arah utara lengkap & rapi. Baik (70-84%): Label utama dan STA lengkap; 1-2 teks sedikit menabrak garis atau kurang proporsional. Cukup (55-69%): Urutan STA terlewat/salah interval; beberapa label titik kunci SCS atau parameter teknis hilang. Kurang (<55%): Tanpa notasi STA dan tanpa label titik kunci SCS; keterangan tidak terbaca." },
+                { name: "Layout, Skala & Etiket", weight: 15, desc: "Sangat Baik (85-100%): Kertas A3 landscape, skala viewport 1:1000 tepat & terkunci; posisi denah proporsional; etiket DPIB lengkap & rapi. Baik (70-84%): Layout A3 dan skala benar; margin sedikit kurang seimbang atau ada 1 kolom kecil etiket kosong. Cukup (55-69%): Skala viewport meleset/tidak terkunci atau tepi gambar sedikit terpotong. Kurang (<55%): Tidak menggunakan layout/paper space; gambar berantakan atau tidak masuk skala." }
+            ],
+            "TG-01C": [
+                { name: "Persiapan & Layer", weight: 15, desc: "Sangat Baik (85-100%): Seluruh layer sesuai nama, warna, linetype, dan lineweight; LTSCALE proporsional; file .dwg & .pdf sesuai format. Baik (70-84%): Mayoritas layer benar; 1-2 ketidaksesuaian ketebalan atau LTSCALE; kedua file lengkap. Cukup (55-69%): Beberapa objek berada di layer 0; jenis garis belum jelas; salah satu file tidak sesuai format. Kurang (<55%): Tanpa manajemen layer; semua objek menumpuk di layer 0; file gagal dibuka atau format salah." },
+                { name: "Akurasi Geometri & Kurva SS", weight: 35, desc: "Sangat Baik (85-100%): Plot titik bantu spiral P0-P6 presisi & mulus; cermin mirror simetris dan bertemu mulus di SC/CS tanpa patahan; panjang total tikungan tepat ≈ 120,00 m. Baik (70-84%): Kurva SS mendekati tepat dan mulus; selisih kecil di titik temu tengah SC/CS; garis bantu PI tetap ada. Cukup (55-69%): Lengkung spiral terlihat patah/tidak halus atau titik bantu meleset; sisi keluar kurang simetris; garis bantu PI terhapus. Kurang (<55%): Tidak membentuk tikungan SS (menggambar busur FC atau garis patah); sudut Δ salah; tidak bisa diverifikasi." },
+                { name: "Kelengkapan Penampang", weight: 15, desc: "Sangat Baik (85-100%): Offset tepi perkerasan (6,00 m) dan bahu jalan (2 x 1,50 m) konsisten di lurus maupun kurva tanpa overlap/celah. Baik (70-84%): Lebar perkerasan dan bahu jalan benar; sedikit ketidakrapian di pertemuan TS, SC/CS, atau ST. Cukup (55-69%): Salah satu sisi perkerasan atau bahu terputus atau tidak seragam pada bagian kurva. Kurang (<55%): Hanya menggambar garis sumbu saja; perkerasan dan bahu jalan tidak digambar." },
+                { name: "STA, Label SS & Simbol", weight: 20, desc: "Sangat Baik (85-100%): Interval STA tepat per 25 m; seluruh label titik kunci (PI, TS, SC/CS, ST), parameter (Rc, Ls, Ts, Δ), dimensi lebar, dan arah utara lengkap & rapi. Baik (70-84%): Label utama dan STA lengkap; 1-2 teks sedikit menabrak garis atau kurang proporsional. Cukup (55-69%): Urutan STA terlewat/salah interval; beberapa label titik kunci SS atau parameter teknis hilang. Kurang (<55%): Tanpa notasi STA dan tanpa label titik kunci SS; keterangan tidak terbaca." },
+                { name: "Layout, Skala & Etiket", weight: 15, desc: "Sangat Baik (85-100%): Kertas A3 landscape, skala viewport 1:1000 tepat & terkunci; posisi denah proporsional; etiket DPIB lengkap & rapi. Baik (70-84%): Layout A3 dan skala benar; margin sedikit kurang seimbang atau ada 1 kolom kecil etiket kosong. Cukup (55-69%): Skala viewport meleset/tidak terkunci atau tepi gambar sedikit terpotong. Kurang (<55%): Tidak menggunakan layout/paper space; gambar berantakan atau tidak masuk skala." }
+            ]
+        };
+
         // Bank Soal Kuis: 5 Paket × 20 Soal = 100 Soal Unik Sesuai Modul
         const QUIZ_PACKS = [
             {
@@ -1133,7 +1165,9 @@
 
             let resultObj = null;
             try {
-                const rubricText = rubricItems.map((r, i) => `${i + 1}. ${r.name} (Bobot ${r.weight}%)`).join("\n");
+                const tugasKode = (tugas || "").split(" ")[0] || "TG-01A";
+                const activeRubric = TASK_SPECIFIC_RUBRICS[tugasKode] || rubricItems;
+                const rubricText = activeRubric.map((r, i) => `${i + 1}. ${r.name} (Bobot ${r.weight}%)${r.desc ? "\n   Kriteria Skor: " + r.desc : ""}`).join("\n");
                 const prompt = `Anda adalah guru gambar teknik konstruksi jalan & jembatan (DPIB) yang sangat objektif dan tegas.
 Periksa file tugas gambar berikut untuk:
 - Nama Siswa (input): "${nama}"
@@ -1195,15 +1229,9 @@ Hitung finalScore secara proporsional berdasarkan bobot rubrik (0-100) dan berik
                 if (!text) throw new Error("Respons AI kosong");
                 resultObj = JSON.parse(text);
             } catch (err) {
-                resultObj = {
-                    criteria: rubricItems.map((r, i) => ({
-                        name: r.name,
-                        score: 80 + (i % 3) * 5,
-                        note: "Sudah cukup baik dan terbaca; rapikan kembali ketebalan garis dan notasi dimensi."
-                    })),
-                    finalScore: 84,
-                    feedback: "[Mode Simulasi] Secara umum gambar tugas sudah rapi dan memenuhi standar dasar DPIB. Perhatikan kembali hierarki garis serta kelengkapan kop/etiket gambar."
-                };
+                console.error("Pemindaian AI gagal:", err);
+                resultObj = null;
+                showToast("Pemindaian otomatis tidak tersedia (API Key AI belum aktif). Nilai tidak diberikan otomatis; silakan unggah file ke Google Form untuk diperiksa Guru.", "error");
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = `<i data-lucide="sparkles" class="w-4 h-4 text-orange-400"></i> Kumpulkan & Pindai Nilai`;
@@ -1401,35 +1429,93 @@ Hitung finalScore secara proporsional berdasarkan bobot rubrik (0-100) dan berik
         }
 
         const SAMPLE_DRAWINGS = {
-            "TG-01": {
-                title: "TG-01 — Denah Alinyemen Horizontal Jalan (Skala 1:500)",
+            "TG-01A": {
+                title: "TG-01A — Denah Alinyemen Horizontal: Full Circle / FC (Skala 1:500)",
                 checklist: [
+                    "Tikungan berbentuk busur lingkaran penuh (TC ke CT) tanpa lengkung peralihan.",
                     "Garis sumbu (as jalan) menggunakan tipe garis strip-titik (Center).",
-                    "Terdapat penomoran patok STA tiap 50 m / 100 m beserta tikungan horizontal.",
-                    "Lebar jalur lalu lintas, bahu jalan, dan saluran samping terlihat jelas.",
+                    "Terdapat penomoran patok STA tiap 50 m / 100 m beserta nilai jari-jari R.",
                     "Dilengkapi kop/etiket standar SMK Negeri 2 Tasikmalaya."
                 ],
                 svg: `
                     <svg viewBox="0 0 640 360" class="w-full h-auto block bg-white font-sans">
                         <rect x="10" y="10" width="620" height="340" fill="none" stroke="#0f172a" stroke-width="2"/>
-                        <path d="M 40 240 L 250 240 Q 340 240 390 160 L 490 60" fill="none" stroke="#cbd5e1" stroke-width="76"/>
-                        <path d="M 40 240 L 250 240 Q 340 240 390 160 L 490 60" fill="none" stroke="#0f172a" stroke-width="2"/>
-                        <path d="M 40 240 L 250 240 Q 340 240 390 160 L 490 60" fill="none" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="10,4,2,4"/>
+                        <path d="M 40 240 L 240 240 Q 340 240 390 160 L 490 60" fill="none" stroke="#cbd5e1" stroke-width="76"/>
+                        <path d="M 40 240 L 240 240 Q 340 240 390 160 L 490 60" fill="none" stroke="#0f172a" stroke-width="2"/>
+                        <path d="M 40 240 L 240 240 Q 340 240 390 160 L 490 60" fill="none" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="10,4,2,4"/>
                         <line x1="80" y1="190" x2="80" y2="290" stroke="#2563eb" stroke-width="1"/>
                         <text x="64" y="302" font-size="8" font-weight="bold" fill="#2563eb">STA 0+000</text>
-                        <line x1="180" y1="190" x2="180" y2="290" stroke="#2563eb" stroke-width="1"/>
-                        <text x="164" y="302" font-size="8" font-weight="bold" fill="#2563eb">STA 0+050</text>
-                        <line x1="270" y1="190" x2="270" y2="290" stroke="#2563eb" stroke-width="1"/>
-                        <text x="254" y="302" font-size="8" font-weight="bold" fill="#2563eb">STA 0+100 (TC)</text>
-                        <text x="415" y="135" font-size="8" font-weight="bold" fill="#0f172a">R = 60 m</text>
-                        <text x="48" y="218" font-size="7.5" fill="#334155">Bahu 1.5 m</text>
-                        <text x="48" y="236" font-size="7.5" fill="#334155">Perkerasan 7.0 m</text>
-                        <text x="48" y="268" font-size="7.5" fill="#334155">Saluran Samping</text>
+                        <line x1="240" y1="190" x2="240" y2="290" stroke="#2563eb" stroke-width="1"/>
+                        <text x="225" y="302" font-size="8" font-weight="bold" fill="#2563eb">TC (STA 0+100)</text>
+                        <text x="385" y="140" font-size="8" font-weight="bold" fill="#0f172a">Full Circle (FC) • R = 60 m</text>
                         <g transform="translate(55,60)">
                             <polygon points="0,-22 -7,0 7,0" fill="#0f172a"/>
                             <text x="-4" y="14" font-size="10" font-weight="bold" fill="#0f172a">U</text>
                         </g>
-                        ${getEtiketSVG("DENAH ALINYEMEN HORIZONTAL", "1:500", "TG-01")}
+                        ${getEtiketSVG("ALINYEMEN HORIZONTAL - FC", "1:500", "TG-01A")}
+                    </svg>
+                `
+            },
+            "TG-01B": {
+                title: "TG-01B — Denah Alinyemen Horizontal: Spiral-Circle-Spiral / SCS (Skala 1:500)",
+                checklist: [
+                    "Terdapat lengkung peralihan (Spiral/Ls) di awal dan akhir busur lingkaran (Circle/Lc).",
+                    "Titik penting TS, SC, CS, dan ST diberi notasi dengan jelas.",
+                    "Garis sumbu (as jalan) menggunakan tipe garis strip-titik (Center).",
+                    "Dilengkapi kop/etiket standar SMK Negeri 2 Tasikmalaya."
+                ],
+                svg: `
+                    <svg viewBox="0 0 640 360" class="w-full h-auto block bg-white font-sans">
+                        <rect x="10" y="10" width="620" height="340" fill="none" stroke="#0f172a" stroke-width="2"/>
+                        <path d="M 40 250 L 170 250 C 260 250 320 205 370 150 C 420 95 470 70 530 60" fill="none" stroke="#cbd5e1" stroke-width="72"/>
+                        <path d="M 40 250 L 170 250 C 260 250 320 205 370 150 C 420 95 470 70 530 60" fill="none" stroke="#0f172a" stroke-width="2"/>
+                        <path d="M 40 250 L 170 250 C 260 250 320 205 370 150 C 420 95 470 70 530 60" fill="none" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="10,4,2,4"/>
+                        <circle cx="170" cy="250" r="3.5" fill="#2563eb"/>
+                        <text x="155" y="272" font-size="8" font-weight="bold" fill="#2563eb">TS</text>
+                        <circle cx="275" cy="222" r="3.5" fill="#2563eb"/>
+                        <text x="275" y="242" font-size="8" font-weight="bold" fill="#2563eb">SC</text>
+                        <circle cx="385" cy="135" r="3.5" fill="#2563eb"/>
+                        <text x="395" y="145" font-size="8" font-weight="bold" fill="#2563eb">CS</text>
+                        <circle cx="485" cy="72" r="3.5" fill="#2563eb"/>
+                        <text x="485" y="92" font-size="8" font-weight="bold" fill="#2563eb">ST</text>
+                        <text x="210" y="205" font-size="7.5" font-weight="bold" fill="#0f172a">Spiral (Ls)</text>
+                        <text x="310" y="155" font-size="8" font-weight="bold" fill="#ea580c">Circle (Lc)</text>
+                        <text x="420" y="105" font-size="7.5" font-weight="bold" fill="#0f172a">Spiral (Ls)</text>
+                        <g transform="translate(55,60)">
+                            <polygon points="0,-22 -7,0 7,0" fill="#0f172a"/>
+                            <text x="-4" y="14" font-size="10" font-weight="bold" fill="#0f172a">U</text>
+                        </g>
+                        ${getEtiketSVG("ALINYEMEN HORIZONTAL - SCS", "1:500", "TG-01B")}
+                    </svg>
+                `
+            },
+            "TG-01C": {
+                title: "TG-01C — Denah Alinyemen Horizontal: Spiral-Spiral / SS (Skala 1:500)",
+                checklist: [
+                    "Tikungan terdiri dari 2 lengkung peralihan (spiral) yang bertemu langsung di titik SC (tanpa busur lingkaran penuh).",
+                    "Titik TS, SC (puncak pertemuan spiral), dan ST diberi notasi jelas.",
+                    "Garis sumbu (as jalan) menggunakan tipe garis strip-titik (Center).",
+                    "Dilengkapi kop/etiket standar SMK Negeri 2 Tasikmalaya."
+                ],
+                svg: `
+                    <svg viewBox="0 0 640 360" class="w-full h-auto block bg-white font-sans">
+                        <rect x="10" y="10" width="620" height="340" fill="none" stroke="#0f172a" stroke-width="2"/>
+                        <path d="M 40 250 L 180 250 Q 320 250 380 150 L 450 55" fill="none" stroke="#cbd5e1" stroke-width="72"/>
+                        <path d="M 40 250 L 180 250 Q 320 250 380 150 L 450 55" fill="none" stroke="#0f172a" stroke-width="2"/>
+                        <path d="M 40 250 L 180 250 Q 320 250 380 150 L 450 55" fill="none" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="10,4,2,4"/>
+                        <circle cx="180" cy="250" r="3.5" fill="#2563eb"/>
+                        <text x="165" y="272" font-size="8" font-weight="bold" fill="#2563eb">TS</text>
+                        <circle cx="322" cy="212" r="4" fill="#ea580c"/>
+                        <text x="332" y="224" font-size="8.5" font-weight="bold" fill="#ea580c">SC (Puncak Spiral)</text>
+                        <circle cx="395" cy="128" r="3.5" fill="#2563eb"/>
+                        <text x="405" y="138" font-size="8" font-weight="bold" fill="#2563eb">ST</text>
+                        <text x="225" y="205" font-size="7.5" font-weight="bold" fill="#0f172a">Spiral (Ls)</text>
+                        <text x="360" y="175" font-size="7.5" font-weight="bold" fill="#0f172a">Spiral (Ls)</text>
+                        <g transform="translate(55,60)">
+                            <polygon points="0,-22 -7,0 7,0" fill="#0f172a"/>
+                            <text x="-4" y="14" font-size="10" font-weight="bold" fill="#0f172a">U</text>
+                        </g>
+                        ${getEtiketSVG("ALINYEMEN HORIZONTAL - SS", "1:500", "TG-01C")}
                     </svg>
                 `
             },
