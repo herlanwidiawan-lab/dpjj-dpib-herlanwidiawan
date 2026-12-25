@@ -1306,6 +1306,195 @@
             document.getElementById("quiz-start-card").classList.remove("hidden");
         }
 
+        // ================= CONTOH GAMBAR AUTOCAD (MODAL PREVIEW) =================
+        const SAMPLE_DRAWINGS = {
+            "TG-01A": {
+                title: "TG-01A — Tikungan Full Circle (FC)",
+                svg: `<svg viewBox="0 0 600 260" class="w-full h-auto bg-white" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="8" y="8" width="584" height="244" fill="none" stroke="#1e293b" stroke-width="2"/>
+                    <path d="M40 200 L220 200 Q300 200 355 145 L510 55" fill="none" stroke="#cbd5e1" stroke-width="34" stroke-linecap="butt"/>
+                    <path d="M40 200 L220 200 Q300 200 355 145 L510 55" fill="none" stroke="#0f172a" stroke-width="24" stroke-linecap="butt"/>
+                    <path d="M40 200 L220 200 Q300 200 355 145 L510 55" fill="none" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="10,4,2,4"/>
+                    <line x1="220" y1="200" x2="310" y2="200" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,4"/>
+                    <line x1="310" y1="200" x2="355" y2="145" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,4"/>
+                    <circle cx="220" cy="200" r="4" fill="#2563eb"/><text x="206" y="228" font-size="11" font-weight="bold" fill="#2563eb">TC</text>
+                    <circle cx="355" cy="145" r="4" fill="#2563eb"/><text x="362" y="160" font-size="11" font-weight="bold" fill="#2563eb">CT</text>
+                    <circle cx="310" cy="200" r="4" fill="#ea580c"/><text x="305" y="220" font-size="11" font-weight="bold" fill="#ea580c">PI</text>
+                    <text x="50" y="34" font-size="12" font-weight="bold" fill="#0f172a">SKALA 1:1000 — FULL CIRCLE (FC)</text>
+                    <text x="50" y="52" font-size="10" fill="#475569">Δ = 30°, R = 100 m, Perkerasan 6,00 m + Bahu 2×1,50 m</text>
+                </svg>`,
+                checklist: [
+                    "Garis sumbu (as) jalan tipe strip-titik (Center) menyatu rapi.",
+                    "Titik kunci TC, CT, PI, nilai R dan Δ tercantum jelas.",
+                    "Lebar perkerasan 6,00 m dan bahu jalan 1,50 m konsisten.",
+                    "Patok STA per 25 m dan etiket A3 SMKN 2 Tasikmalaya lengkap."
+                ]
+            },
+            "TG-01B": {
+                title: "TG-01B — Tikungan Spiral-Circle-Spiral (SCS)",
+                svg: `<svg viewBox="0 0 600 260" class="w-full h-auto bg-white" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="8" y="8" width="584" height="244" fill="none" stroke="#1e293b" stroke-width="2"/>
+                    <path d="M40 205 L160 205 C230 205 260 190 300 155 C340 120 375 95 440 65 L540 35" fill="none" stroke="#cbd5e1" stroke-width="30"/>
+                    <path d="M40 205 L160 205 C230 205 260 190 300 155 C340 120 375 95 440 65 L540 35" fill="none" stroke="#0f172a" stroke-width="20"/>
+                    <path d="M40 205 L160 205 C230 205 260 190 300 155 C340 120 375 95 440 65 L540 35" fill="none" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="10,4,2,4"/>
+                    <circle cx="160" cy="205" r="4" fill="#2563eb"/><text x="148" y="232" font-size="11" font-weight="bold" fill="#2563eb">TS</text>
+                    <circle cx="245" cy="192" r="4" fill="#16a34a"/><text x="236" y="220" font-size="11" font-weight="bold" fill="#16a34a">SC</text>
+                    <circle cx="355" cy="112" r="4" fill="#16a34a"/><text x="364" y="128" font-size="11" font-weight="bold" fill="#16a34a">CS</text>
+                    <circle cx="440" cy="65" r="4" fill="#2563eb"/><text x="448" y="80" font-size="11" font-weight="bold" fill="#2563eb">ST</text>
+                    <text x="50" y="34" font-size="12" font-weight="bold" fill="#0f172a">SKALA 1:1000 — SPIRAL-CIRCLE-SPIRAL (SCS)</text>
+                    <text x="50" y="52" font-size="10" fill="#475569">Plot titik spiral mulus, sambungan TS–SC–CS–ST tanpa patahan</text>
+                </svg>`,
+                checklist: [
+                    "Lengkung peralihan (spiral) mulus di awal dan akhir busur.",
+                    "Label titik TS, SC, CS, ST, PI, serta parameter R, Ls, Lc, Δ lengkap.",
+                    "Offset perkerasan dan bahu jalan rapi tanpa overlap.",
+                    "Skala viewport 1:1000 terkunci di layout A3."
+                ]
+            },
+            "TG-01C": {
+                title: "TG-01C — Tikungan Spiral-Spiral (SS)",
+                svg: `<svg viewBox="0 0 600 260" class="w-full h-auto bg-white" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="8" y="8" width="584" height="244" fill="none" stroke="#1e293b" stroke-width="2"/>
+                    <path d="M40 205 L180 205 C260 205 290 155 310 130 C330 105 370 65 440 50 L540 50" fill="none" stroke="#cbd5e1" stroke-width="30"/>
+                    <path d="M40 205 L180 205 C260 205 290 155 310 130 C330 105 370 65 440 50 L540 50" fill="none" stroke="#0f172a" stroke-width="20"/>
+                    <path d="M40 205 L180 205 C260 205 290 155 310 130 C330 105 370 65 440 50 L540 50" fill="none" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="10,4,2,4"/>
+                    <circle cx="180" cy="205" r="4" fill="#2563eb"/><text x="168" y="232" font-size="11" font-weight="bold" fill="#2563eb">TS</text>
+                    <circle cx="310" cy="130" r="4" fill="#ea580c"/><text x="320" y="142" font-size="11" font-weight="bold" fill="#ea580c">SC/CS</text>
+                    <circle cx="440" cy="50" r="4" fill="#2563eb"/><text x="432" y="34" font-size="11" font-weight="bold" fill="#2563eb">ST</text>
+                    <text x="50" y="34" font-size="12" font-weight="bold" fill="#0f172a">SKALA 1:1000 — SPIRAL-SPIRAL (SS)</text>
+                    <text x="50" y="52" font-size="10" fill="#475569">Tanpa busur lingkaran penuh; dua spiral bertemu simetris di SC/CS</text>
+                </svg>`,
+                checklist: [
+                    "Cermin (mirror) spiral simetris dan bertemu mulus di SC/CS.",
+                    "Tidak membentuk busur lingkaran penuh (FC).",
+                    "Label TS, SC/CS, ST, PI, Rc, Ls, Ts, Δ lengkap.",
+                    "Patok STA per 25 m dan etiket A3 rapi."
+                ]
+            },
+            "TG-02": {
+                title: "TG-02 — Potongan Melintang (Cross Section) Jalan",
+                svg: `<svg viewBox="0 0 600 260" class="w-full h-auto bg-white" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="8" y="8" width="584" height="244" fill="none" stroke="#1e293b" stroke-width="2"/>
+                    <polygon points="100,125 300,115 500,125 500,137 300,127 100,137" fill="#334155"/>
+                    <polygon points="100,137 300,127 500,137 500,152 300,142 100,152" fill="#94a3b8"/>
+                    <polygon points="100,152 300,142 500,152 500,172 300,162 100,172" fill="#cbd5e1"/>
+                    <rect x="60" y="172" width="480" height="45" fill="#e2e8f0" stroke="#64748b"/>
+                    <line x1="300" y1="70" x2="300" y2="225" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="8,4,2,4"/>
+                    <text x="292" y="64" font-size="11" font-weight="bold" fill="#ef4444">AS</text>
+                    <text x="235" y="106" font-size="10" font-weight="bold" fill="#0f172a">Cross Slope 2%–3%</text>
+                    <text x="45" y="34" font-size="12" font-weight="bold" fill="#0f172a">SKALA 1:50 / 1:100 — CROSS SECTION JALAN</text>
+                    <text x="115" y="198" font-size="10" fill="#334155">Subgrade (Tanah Dasar) ← Subbase ← Base Course ← Surface Course (Aspal)</text>
+                </svg>`,
+                checklist: [
+                    "Urutan lapisan: Subgrade, Subbase, Base Course, Surface Course.",
+                    "Kemiringan melintang (cross slope) 2%–3% jelas.",
+                    "Bahu jalan, saluran samping/trotoar, arsiran (hatch) lengkap.",
+                    "Dimensi lebar jalan & ketebalan lapisan terbaca jelas."
+                ]
+            },
+            "TG-03": {
+                title: "TG-03 — Tampak & Potongan Jembatan Sederhana",
+                svg: `<svg viewBox="0 0 600 260" class="w-full h-auto bg-white" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="8" y="8" width="584" height="244" fill="none" stroke="#1e293b" stroke-width="2"/>
+                    <rect x="90" y="110" width="420" height="18" fill="#475569"/>
+                    <rect x="90" y="128" width="420" height="14" fill="#94a3b8"/>
+                    <rect x="90" y="142" width="45" height="80" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/>
+                    <rect x="465" y="142" width="45" height="80" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/>
+                    <line x1="90" y1="98" x2="510" y2="98" stroke="#0f172a" stroke-width="2"/>
+                    <path d="M135 200 Q300 185 465 200" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="6,3"/>
+                    <text x="275" y="192" font-size="10" font-weight="bold" fill="#2563eb">MAB / MAN</text>
+                    <text x="90" y="238" font-size="10" font-weight="bold" fill="#334155">Abutmen</text>
+                    <text x="465" y="238" font-size="10" font-weight="bold" fill="#334155">Abutmen</text>
+                    <text x="260" y="88" font-size="10" font-weight="bold" fill="#0f172a">Railing, Lantai &amp; Gelagar</text>
+                    <text x="45" y="34" font-size="12" font-weight="bold" fill="#0f172a">SKALA 1:100 — TAMPAK JEMBATAN SEDERHANA</text>
+                </svg>`,
+                checklist: [
+                    "Bangunan atas: lantai kendaraan, gelagar (girder), sandaran (railing).",
+                    "Bangunan bawah: abutmen, pondasi, dan oprit.",
+                    "Garis elevasi muka air (MAB/MAN) dan garis sumbu jelas.",
+                    "Notasi material dan etiket A3 lengkap."
+                ]
+            },
+            "TG-04": {
+                title: "TG-04 — Detail Drainase / Box Culvert",
+                svg: `<svg viewBox="0 0 600 260" class="w-full h-auto bg-white" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="8" y="8" width="584" height="244" fill="none" stroke="#1e293b" stroke-width="2"/>
+                    <rect x="200" y="75" width="200" height="130" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
+                    <rect x="230" y="105" width="140" height="70" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+                    <rect x="190" y="205" width="220" height="14" fill="#94a3b8" stroke="#334155"/>
+                    <text x="260" y="144" font-size="11" font-weight="bold" fill="#2563eb">RUANG AIR</text>
+                    <text x="245" y="236" font-size="10" font-weight="bold" fill="#334155">Lantai Kerja Beton</text>
+                    <text x="45" y="34" font-size="12" font-weight="bold" fill="#0f172a">SKALA 1:20 / 1:50 — BOX CULVERT BETON BERTULANG</text>
+                </svg>`,
+                checklist: [
+                    "Potongan beton bertulang lengkap dengan arsiran beton/tanah.",
+                    "Lantai kerja di bawah box culvert tergambar jelas.",
+                    "Dimensi dalam & tebal dinding presisi.",
+                    "Kop/etiket standar SMKN 2 Tasikmalaya lengkap."
+                ]
+            },
+            "TG-05": {
+                title: "TG-05 — Detail Abutmen & Oprit Jembatan",
+                svg: `<svg viewBox="0 0 600 260" class="w-full h-auto bg-white" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="8" y="8" width="584" height="244" fill="none" stroke="#1e293b" stroke-width="2"/>
+                    <polygon points="80,115 240,115 240,210 80,210" fill="#fde68a" stroke="#b45309"/>
+                    <rect x="240" y="95" width="75" height="115" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
+                    <rect x="210" y="210" width="135" height="20" fill="#94a3b8" stroke="#0f172a" stroke-width="2"/>
+                    <rect x="190" y="105" width="50" height="10" fill="#475569"/>
+                    <text x="115" y="165" font-size="11" font-weight="bold" fill="#92400e">TIMBUNAN OPRIT</text>
+                    <text x="248" y="155" font-size="10" font-weight="bold" fill="#0f172a">ABUTMEN</text>
+                    <text x="45" y="34" font-size="12" font-weight="bold" fill="#0f172a">SKALA 1:50 — DETAIL ABUTMEN &amp; OPRIT</text>
+                </svg>`,
+                checklist: [
+                    "Potongan memanjang abutmen, dinding sayap, dan pelat injak jelas.",
+                    "Timbunan tanah oprit lengkap dengan arsiran.",
+                    "Elevasi MAB/MAN, dimensi, dan notasi material terbaca rapi."
+                ]
+            },
+            "TG-06": {
+                title: "TG-06 — Detail Gelagar, Lantai & Railing Jembatan",
+                svg: `<svg viewBox="0 0 600 260" class="w-full h-auto bg-white" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="8" y="8" width="584" height="244" fill="none" stroke="#1e293b" stroke-width="2"/>
+                    <rect x="110" y="120" width="380" height="18" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
+                    <rect x="155" y="138" width="30" height="65" fill="#94a3b8" stroke="#0f172a" stroke-width="2"/>
+                    <rect x="285" y="138" width="30" height="65" fill="#94a3b8" stroke="#0f172a" stroke-width="2"/>
+                    <rect x="415" y="138" width="30" height="65" fill="#94a3b8" stroke="#0f172a" stroke-width="2"/>
+                    <line x1="120" y1="75" x2="120" y2="120" stroke="#0f172a" stroke-width="3"/>
+                    <line x1="480" y1="75" x2="480" y2="120" stroke="#0f172a" stroke-width="3"/>
+                    <text x="235" y="112" font-size="10" font-weight="bold" fill="#0f172a">Pelat Lantai Kendaraan</text>
+                    <text x="245" y="222" font-size="10" font-weight="bold" fill="#334155">Balok Gelagar (Girder)</text>
+                    <text x="45" y="34" font-size="12" font-weight="bold" fill="#0f172a">SKALA 1:20 / 1:50 — POTONGAN BANGUNAN ATAS</text>
+                </svg>`,
+                checklist: [
+                    "Potongan melintang gelagar (girder), diafragma, dan pelat lantai lengkap.",
+                    "Trotoar dan sandaran (railing) di kedua sisi tergambar jelas.",
+                    "Ukuran, notasi material, dan etiket A3 lengkap."
+                ]
+            }
+        };
+
+        function openSampleModal(code) {
+            const data = SAMPLE_DRAWINGS[code];
+            if (!data) {
+                showToast(`Contoh gambar untuk ${code} belum tersedia.`, "info");
+                return;
+            }
+            document.getElementById("sample-modal-title").textContent = data.title;
+            document.getElementById("sample-modal-svg").innerHTML = data.svg;
+            document.getElementById("sample-modal-checklist").innerHTML = `
+                <p class="font-bold text-slate-900 mb-1">Checklist Penilaian Sesuai Rubrik:</p>
+                <ul class="list-disc pl-4 space-y-1">
+                    ${data.checklist.map(item => `<li>${item}</li>`).join("")}
+                </ul>
+            `;
+            document.getElementById("sample-drawing-modal").classList.remove("hidden");
+            lucide.createIcons();
+        }
+
+        function closeSampleModal() {
+            document.getElementById("sample-drawing-modal").classList.add("hidden");
+        }
+
         // ================= INISIALISASI =================
         window.onload = function() {
             renderModuleList();
